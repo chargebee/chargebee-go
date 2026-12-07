@@ -401,6 +401,24 @@ type ItemPricesItemPriceParams struct {
 	Period          *filter.NumberFilter    `json:"period,omitempty"`
 	Channel         *filter.EnumFilter      `json:"channel,omitempty"`
 }
+type FeaturesRequestParams struct {
+	Feature *FeaturesFeatureParams `json:"feature,omitempty"`
+}
+type FeaturesFeatureParams struct {
+	Name    *filter.StringFilter  `json:"name,omitempty"`
+	Id      *filter.StringFilter  `json:"id,omitempty"`
+	Status  *filter.EnumFilter    `json:"status,omitempty"`
+	Type    *filter.EnumFilter    `json:"type,omitempty"`
+	Metered *filter.BooleanFilter `json:"metered,omitempty"`
+}
+type EntitlementsRequestParams struct {
+	Entitlement *EntitlementsEntitlementParams `json:"entitlement,omitempty"`
+}
+type EntitlementsEntitlementParams struct {
+	FeatureId  *filter.StringFilter `json:"feature_id,omitempty"`
+	EntityType *filter.EnumFilter   `json:"entity_type,omitempty"`
+	EntityId   *filter.StringFilter `json:"entity_id,omitempty"`
+}
 type AttachedItemsRequestParams struct {
 	AttachedItem *AttachedItemsAttachedItemParams `json:"attached_item,omitempty"`
 	ItemType     *filter.EnumFilter               `json:"item_type,omitempty"`

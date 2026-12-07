@@ -233,26 +233,27 @@ type CheckoutOneTimeShippingAddressParams struct {
 	ValidationStatus enum.ValidationStatus `json:"validation_status,omitempty"`
 }
 type CheckoutOneTimeForItemsRequestParams struct {
-	BusinessEntityId  string                                           `json:"business_entity_id,omitempty"`
-	BrandId           string                                           `json:"brand_id,omitempty"`
-	Layout            enum.Layout                                      `json:"layout,omitempty"`
-	Customer          *CheckoutOneTimeForItemsCustomerParams           `json:"customer,omitempty"`
-	ItemPrices        []*CheckoutOneTimeForItemsItemPriceParams        `json:"item_prices,omitempty"`
-	ItemTiers         []*CheckoutOneTimeForItemsItemTierParams         `json:"item_tiers,omitempty"`
-	Charges           []*CheckoutOneTimeForItemsChargeParams           `json:"charges,omitempty"`
-	Discounts         []*CheckoutOneTimeForItemsDiscountParams         `json:"discounts,omitempty"`
-	InvoiceNote       string                                           `json:"invoice_note,omitempty"`
-	Invoice           *CheckoutOneTimeForItemsInvoiceParams            `json:"invoice,omitempty"`
-	Coupon            string                                           `json:"coupon,omitempty"`
-	CouponIds         []string                                         `json:"coupon_ids,omitempty"`
-	CurrencyCode      string                                           `json:"currency_code,omitempty"`
-	Card              *CheckoutOneTimeForItemsCardParams               `json:"card,omitempty"`
-	EntityIdentifiers []*CheckoutOneTimeForItemsEntityIdentifierParams `json:"entity_identifiers,omitempty"`
-	RedirectUrl       string                                           `json:"redirect_url,omitempty"`
-	CancelUrl         string                                           `json:"cancel_url,omitempty"`
-	PassThruContent   string                                           `json:"pass_thru_content,omitempty"`
-	BillingAddress    *CheckoutOneTimeForItemsBillingAddressParams     `json:"billing_address,omitempty"`
-	ShippingAddress   *CheckoutOneTimeForItemsShippingAddressParams    `json:"shipping_address,omitempty"`
+	BusinessEntityId           string                                           `json:"business_entity_id,omitempty"`
+	BrandId                    string                                           `json:"brand_id,omitempty"`
+	Layout                     enum.Layout                                      `json:"layout,omitempty"`
+	Customer                   *CheckoutOneTimeForItemsCustomerParams           `json:"customer,omitempty"`
+	ItemPrices                 []*CheckoutOneTimeForItemsItemPriceParams        `json:"item_prices,omitempty"`
+	ItemTiers                  []*CheckoutOneTimeForItemsItemTierParams         `json:"item_tiers,omitempty"`
+	Charges                    []*CheckoutOneTimeForItemsChargeParams           `json:"charges,omitempty"`
+	Discounts                  []*CheckoutOneTimeForItemsDiscountParams         `json:"discounts,omitempty"`
+	InvoiceNote                string                                           `json:"invoice_note,omitempty"`
+	Invoice                    *CheckoutOneTimeForItemsInvoiceParams            `json:"invoice,omitempty"`
+	Coupon                     string                                           `json:"coupon,omitempty"`
+	CouponIds                  []string                                         `json:"coupon_ids,omitempty"`
+	CurrencyCode               string                                           `json:"currency_code,omitempty"`
+	Card                       *CheckoutOneTimeForItemsCardParams               `json:"card,omitempty"`
+	EntityIdentifiers          []*CheckoutOneTimeForItemsEntityIdentifierParams `json:"entity_identifiers,omitempty"`
+	RedirectUrl                string                                           `json:"redirect_url,omitempty"`
+	CancelUrl                  string                                           `json:"cancel_url,omitempty"`
+	PassThruContent            string                                           `json:"pass_thru_content,omitempty"`
+	AllowOfflinePaymentMethods *bool                                            `json:"allow_offline_payment_methods,omitempty"`
+	BillingAddress             *CheckoutOneTimeForItemsBillingAddressParams     `json:"billing_address,omitempty"`
+	ShippingAddress            *CheckoutOneTimeForItemsShippingAddressParams    `json:"shipping_address,omitempty"`
 }
 type CheckoutOneTimeForItemsCustomerParams struct {
 	Id                       string                `json:"id,omitempty"`
@@ -461,8 +462,8 @@ type CheckoutNewForItemsEntityIdentifierParams struct {
 	Standard  string         `json:"standard,omitempty"`
 }
 type CheckoutNewForItemsAllowedBillingFrequencyParams struct {
-	Period     *int32          `json:"period,omitempty"`
-	PeriodUnit enum.PeriodUnit `json:"period_unit,omitempty"`
+	Period     *int32                                           `json:"period,omitempty"`
+	PeriodUnit hostedPageEnum.AllowedBillingFrequencyPeriodUnit `json:"period_unit,omitempty"`
 }
 type CheckoutNewForItemsBillingAddressParams struct {
 	FirstName        string                `json:"first_name,omitempty"`
@@ -672,8 +673,8 @@ type CheckoutExistingForItemsCardParams struct {
 	GatewayAccountId string       `json:"gateway_account_id,omitempty"`
 }
 type CheckoutExistingForItemsAllowedBillingFrequencyParams struct {
-	Period     *int32          `json:"period,omitempty"`
-	PeriodUnit enum.PeriodUnit `json:"period_unit,omitempty"`
+	Period     *int32                                           `json:"period,omitempty"`
+	PeriodUnit hostedPageEnum.AllowedBillingFrequencyPeriodUnit `json:"period_unit,omitempty"`
 }
 type CheckoutExistingForItemsContractTermParams struct {
 	ActionAtTermEnd          contractTermEnum.ActionAtTermEnd `json:"action_at_term_end,omitempty"`
@@ -815,8 +816,8 @@ type CheckoutGiftForItemsItemTierParams struct {
 	PriceInDecimal        string `json:"price_in_decimal,omitempty"`
 }
 type CheckoutGiftForItemsAllowedBillingFrequencyParams struct {
-	Period     *int32          `json:"period,omitempty"`
-	PeriodUnit enum.PeriodUnit `json:"period_unit,omitempty"`
+	Period     *int32                                           `json:"period,omitempty"`
+	PeriodUnit hostedPageEnum.AllowedBillingFrequencyPeriodUnit `json:"period_unit,omitempty"`
 }
 type ClaimGiftRequestParams struct {
 	Gift        *ClaimGiftGiftParams     `json:"gift,omitempty"`

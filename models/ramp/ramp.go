@@ -46,6 +46,7 @@ type ItemsToAdd struct {
 	ChargeOnce            bool                `json:"charge_once"`
 	ChargeOnOption        enum.ChargeOnOption `json:"charge_on_option"`
 	Description           string              `json:"description"`
+	ProrationType         enum.ProrationType  `json:"proration_type"`
 	ChargeOnEvent         enum.ChargeOnEvent  `json:"charge_on_event"`
 	Object                string              `json:"object"`
 }
@@ -66,6 +67,7 @@ type ItemsToUpdate struct {
 	ChargeOnce            bool                `json:"charge_once"`
 	ChargeOnOption        enum.ChargeOnOption `json:"charge_on_option"`
 	Description           string              `json:"description"`
+	ProrationType         enum.ProrationType  `json:"proration_type"`
 	ChargeOnEvent         enum.ChargeOnEvent  `json:"charge_on_event"`
 	Object                string              `json:"object"`
 }
@@ -77,6 +79,7 @@ type CouponsToAdd struct {
 type DiscountsToAdd struct {
 	Id            string                      `json:"id"`
 	InvoiceName   string                      `json:"invoice_name"`
+	Description   string                      `json:"description"`
 	Type          rampEnum.DiscountsToAddType `json:"type"`
 	Percentage    float64                     `json:"percentage"`
 	Amount        int64                       `json:"amount"`
@@ -147,6 +150,7 @@ type CreateForSubscriptionItemsToAddParams struct {
 	ChargeOnce         *bool               `json:"charge_once,omitempty"`
 	ChargeOnOption     enum.ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string              `json:"description,omitempty"`
+	ProrationType      enum.ProrationType  `json:"proration_type,omitempty"`
 }
 type CreateForSubscriptionItemsToUpdateParams struct {
 	ItemPriceId        string              `json:"item_price_id"`
@@ -160,6 +164,7 @@ type CreateForSubscriptionItemsToUpdateParams struct {
 	ChargeOnce         *bool               `json:"charge_once,omitempty"`
 	ChargeOnOption     enum.ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string              `json:"description,omitempty"`
+	ProrationType      enum.ProrationType  `json:"proration_type,omitempty"`
 }
 type CreateForSubscriptionItemTierParams struct {
 	ItemPriceId           string           `json:"item_price_id,omitempty"`
@@ -186,6 +191,7 @@ type CreateForSubscriptionDiscountsToAddParams struct {
 	PeriodUnit    enum.PeriodUnit   `json:"period_unit,omitempty"`
 	IncludedInMrr *bool             `json:"included_in_mrr,omitempty"`
 	ItemPriceId   string            `json:"item_price_id,omitempty"`
+	Description   string            `json:"description,omitempty"`
 }
 type CreateForSubscriptionContractTermParams struct {
 	ActionAtTermEnd          rampEnum.ContractTermActionAtTermEnd `json:"action_at_term_end,omitempty"`
@@ -221,6 +227,7 @@ type UpdateItemsToAddParams struct {
 	ChargeOnce         *bool               `json:"charge_once,omitempty"`
 	ChargeOnOption     enum.ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string              `json:"description,omitempty"`
+	ProrationType      enum.ProrationType  `json:"proration_type,omitempty"`
 }
 type UpdateItemsToUpdateParams struct {
 	ItemPriceId        string              `json:"item_price_id"`
@@ -234,6 +241,7 @@ type UpdateItemsToUpdateParams struct {
 	ChargeOnce         *bool               `json:"charge_once,omitempty"`
 	ChargeOnOption     enum.ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string              `json:"description,omitempty"`
+	ProrationType      enum.ProrationType  `json:"proration_type,omitempty"`
 }
 type UpdateItemTierParams struct {
 	ItemPriceId           string           `json:"item_price_id,omitempty"`
@@ -260,6 +268,7 @@ type UpdateDiscountsToAddParams struct {
 	PeriodUnit    enum.PeriodUnit   `json:"period_unit,omitempty"`
 	IncludedInMrr *bool             `json:"included_in_mrr,omitempty"`
 	ItemPriceId   string            `json:"item_price_id,omitempty"`
+	Description   string            `json:"description,omitempty"`
 }
 type UpdateContractTermParams struct {
 	ActionAtTermEnd          rampEnum.ContractTermActionAtTermEnd `json:"action_at_term_end,omitempty"`

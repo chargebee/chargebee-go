@@ -9,17 +9,17 @@ type DraftRequest struct {
 	Id              string                  `json:"id"`
 	PathParam       string                  `json:"path_param"`
 	RequestUri      string                  `json:"request_uri"`
-	OperationId     string                  `json:"operation_id"`
+	ReferenceId     string                  `json:"reference_id"`
+	Type            draftRequestEnum.Type   `json:"type"`
 	Status          draftRequestEnum.Status `json:"status"`
 	ExecutedAt      int64                   `json:"executed_at"`
 	CreatedAt       int64                   `json:"created_at"`
-	ResourceVersion int64                   `json:"resource_version"`
 	UpdatedAt       int64                   `json:"updated_at"`
 	CurrentRevision *DraftRevision          `json:"current_revision"`
 	Validations     []*Validation           `json:"validations"`
+	Executions      []*Execution            `json:"executions"`
 	HasComments     bool                    `json:"has_comments"`
 	HasCitations    bool                    `json:"has_citations"`
-	Executions      []*Execution            `json:"executions"`
 	Object          string                  `json:"object"`
 }
 type DraftRevision struct {
@@ -37,10 +37,9 @@ type Validation struct {
 	Object    string `json:"object"`
 }
 type Execution struct {
-	Status          draftRequestEnum.ExecutionStatus `json:"status"`
-	CreatedAt       int64                            `json:"created_at"`
-	Result          json.RawMessage                  `json:"result"`
-	ErrorDetail     json.RawMessage                  `json:"error_detail"`
-	RevisionVersion int64                            `json:"revision_version"`
-	Object          string                           `json:"object"`
+	Status      draftRequestEnum.ExecutionStatus `json:"status"`
+	CreatedAt   int64                            `json:"created_at"`
+	Result      json.RawMessage                  `json:"result"`
+	ErrorDetail json.RawMessage                  `json:"error_detail"`
+	Object      string                           `json:"object"`
 }

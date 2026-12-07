@@ -77,6 +77,7 @@ const (
 	EnabledEventsPaymentSucceeded                                        EnabledEvents = "payment_succeeded"
 	EnabledEventsPaymentFailed                                           EnabledEvents = "payment_failed"
 	EnabledEventsDunningUpdated                                          EnabledEvents = "dunning_updated"
+	EnabledEventsRetrySegmentAssigned                                    EnabledEvents = "retry_segment_assigned"
 	EnabledEventsPaymentRefunded                                         EnabledEvents = "payment_refunded"
 	EnabledEventsRefundFailed                                            EnabledEvents = "refund_failed"
 	EnabledEventsPaymentInitiated                                        EnabledEvents = "payment_initiated"

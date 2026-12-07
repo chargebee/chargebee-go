@@ -34,6 +34,8 @@ import (
 	"github.com/chargebee/chargebee-go/v3/models/couponset"
 	"github.com/chargebee/chargebee-go/v3/models/cpqquotesignature"
 	"github.com/chargebee/chargebee-go/v3/models/creditnote"
+	"github.com/chargebee/chargebee-go/v3/models/creditrate"
+	"github.com/chargebee/chargebee-go/v3/models/creditrateoverride"
 	"github.com/chargebee/chargebee-go/v3/models/creditunit"
 	"github.com/chargebee/chargebee-go/v3/models/currency"
 	"github.com/chargebee/chargebee-go/v3/models/customdata"
@@ -44,7 +46,6 @@ import (
 	"github.com/chargebee/chargebee-go/v3/models/discount"
 	"github.com/chargebee/chargebee-go/v3/models/dispute"
 	"github.com/chargebee/chargebee-go/v3/models/download"
-	"github.com/chargebee/chargebee-go/v3/models/draftestimate"
 	"github.com/chargebee/chargebee-go/v3/models/draftrequest"
 	"github.com/chargebee/chargebee-go/v3/models/einvoice"
 	"github.com/chargebee/chargebee-go/v3/models/emailattachment"
@@ -75,6 +76,7 @@ import (
 	"github.com/chargebee/chargebee-go/v3/models/impactedsubscription"
 	"github.com/chargebee/chargebee-go/v3/models/inappsubscription"
 	"github.com/chargebee/chargebee-go/v3/models/invoice"
+	"github.com/chargebee/chargebee-go/v3/models/invoiceretrycontext"
 	"github.com/chargebee/chargebee-go/v3/models/item"
 	"github.com/chargebee/chargebee-go/v3/models/itementitlement"
 	"github.com/chargebee/chargebee-go/v3/models/itemfamily"
@@ -105,6 +107,8 @@ import (
 	"github.com/chargebee/chargebee-go/v3/models/personalizedoffer"
 	"github.com/chargebee/chargebee-go/v3/models/plan"
 	"github.com/chargebee/chargebee-go/v3/models/portalsession"
+	"github.com/chargebee/chargebee-go/v3/models/preference"
+	"github.com/chargebee/chargebee-go/v3/models/preferencedefinition"
 	"github.com/chargebee/chargebee-go/v3/models/priceramp"
 	"github.com/chargebee/chargebee-go/v3/models/pricevariant"
 	"github.com/chargebee/chargebee-go/v3/models/pricingpagesession"
@@ -127,6 +131,7 @@ import (
 	"github.com/chargebee/chargebee-go/v3/models/rule"
 	"github.com/chargebee/chargebee-go/v3/models/sitemigrationdetail"
 	"github.com/chargebee/chargebee-go/v3/models/subscription"
+	"github.com/chargebee/chargebee-go/v3/models/subscriptioncreditrate"
 	"github.com/chargebee/chargebee-go/v3/models/subscriptionentitlement"
 	"github.com/chargebee/chargebee-go/v3/models/subscriptionentitlementscreateddetail"
 	"github.com/chargebee/chargebee-go/v3/models/subscriptionentitlementsupdateddetail"
@@ -240,6 +245,8 @@ type Result struct {
 	Purchase                                   *purchase.Purchase                                                                     `json:"purchase,omitempty"`
 	PaymentVoucher                             *paymentvoucher.PaymentVoucher                                                         `json:"payment_voucher,omitempty"`
 	OrganizationDetail                         *organizationdetail.OrganizationDetail                                                 `json:"organization_detail,omitempty"`
+	Preference                                 *preference.Preference                                                                 `json:"preference,omitempty"`
+	PreferenceDefinition                       *preferencedefinition.PreferenceDefinition                                             `json:"preference_definition,omitempty"`
 	Currency                                   *currency.Currency                                                                     `json:"currency,omitempty"`
 	Ramp                                       *ramp.Ramp                                                                             `json:"ramp,omitempty"`
 	PaymentScheduleScheme                      *paymentschedulescheme.PaymentScheduleScheme                                           `json:"payment_schedule_scheme,omitempty"`
@@ -254,6 +261,7 @@ type Result struct {
 	OmnichannelOneTimeOrderItem                *omnichannelonetimeorderitem.OmnichannelOneTimeOrderItem                               `json:"omnichannel_one_time_order_item,omitempty"`
 	Rule                                       *rule.Rule                                                                             `json:"rule,omitempty"`
 	RetrySegment                               *retrysegment.RetrySegment                                                             `json:"retry_segment,omitempty"`
+	InvoiceRetryContext                        *invoiceretrycontext.InvoiceRetryContext                                               `json:"invoice_retry_context,omitempty"`
 	Meter                                      *meter.Meter                                                                           `json:"meter,omitempty"`
 	GroupByAttribute                           *groupbyattribute.GroupByAttribute                                                     `json:"group_by_attribute,omitempty"`
 	GroupByRecommendation                      *groupbyrecommendation.GroupByRecommendation                                           `json:"group_by_recommendation,omitempty"`
@@ -276,7 +284,6 @@ type Result struct {
 	DraftRequest                               *draftrequest.DraftRequest                                                             `json:"draft_request,omitempty"`
 	Citation                                   *citation.Citation                                                                     `json:"citation,omitempty"`
 	Execution                                  *execution.Execution                                                                   `json:"execution,omitempty"`
-	DraftEstimate                              *draftestimate.DraftEstimate                                                           `json:"draft_estimate,omitempty"`
 	UsageSummary                               *usagesummary.UsageSummary                                                             `json:"usage_summary,omitempty"`
 	UsageCharge                                *usagecharge.UsageCharge                                                               `json:"usage_charge,omitempty"`
 	Alert                                      *alert.Alert                                                                           `json:"alert,omitempty"`
@@ -289,6 +296,9 @@ type Result struct {
 	EmailMessage                               *emailmessage.EmailMessage                                                             `json:"email_message,omitempty"`
 	PrivateNote                                *privatenote.PrivateNote                                                               `json:"private_note,omitempty"`
 	EmailAttachment                            *emailattachment.EmailAttachment                                                       `json:"email_attachment,omitempty"`
+	CreditRate                                 *creditrate.CreditRate                                                                 `json:"credit_rate,omitempty"`
+	CreditRateOverride                         *creditrateoverride.CreditRateOverride                                                 `json:"credit_rate_override,omitempty"`
+	SubscriptionCreditRate                     *subscriptioncreditrate.SubscriptionCreditRate                                         `json:"subscription_credit_rate,omitempty"`
 	LedgerAccountBalance                       *ledgeraccountbalance.LedgerAccountBalance                                             `json:"ledger_account_balance,omitempty"`
 	LedgerOperation                            *ledgeroperation.LedgerOperation                                                       `json:"ledger_operation,omitempty"`
 	BillingMetadata                            *billingmetadata.BillingMetadata                                                       `json:"billing_metadata,omitempty"`

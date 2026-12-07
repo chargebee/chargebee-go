@@ -1568,6 +1568,7 @@ type ImportForItemsDiscountParams struct {
 	IncludedInMrr *bool             `json:"included_in_mrr,omitempty"`
 	ItemPriceId   string            `json:"item_price_id,omitempty"`
 	Quantity      *int32            `json:"quantity,omitempty"`
+	Description   string            `json:"description,omitempty"`
 }
 type ImportForItemsChargedItemParams struct {
 	ItemPriceId   string `json:"item_price_id,omitempty"`

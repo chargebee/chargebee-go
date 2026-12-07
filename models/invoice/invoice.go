@@ -68,7 +68,6 @@ type Invoice struct {
 	TaxOrigin                 *TaxOrigin                `json:"tax_origin"`
 	LinkedPayments            []*LinkedPayment          `json:"linked_payments"`
 	ReferenceTransactions     []*ReferenceTransaction   `json:"reference_transactions"`
-	RetrySegmentId            string                    `json:"retry_segment_id"`
 	DunningAttempts           []*DunningAttempt         `json:"dunning_attempts"`
 	AppliedCredits            []*AppliedCredit          `json:"applied_credits"`
 	AdjustmentCreditNotes     []*AdjustmentCreditNote   `json:"adjustment_credit_notes"`
