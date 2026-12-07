@@ -17,9 +17,9 @@ type CreateForNewSubscriptionRequestParams struct {
 	PricingPage             *CreateForNewSubscriptionPricingPageParams     `json:"pricing_page,omitempty"`
 	Subscription            *CreateForNewSubscriptionSubscriptionParams    `json:"subscription,omitempty"`
 	BusinessEntityId        string                                         `json:"business_entity_id,omitempty"`
-	BrandId                 string                                         `json:"brand_id,omitempty"`
 	AutoSelectLocalCurrency *bool                                          `json:"auto_select_local_currency,omitempty"`
 	Custom                  map[string]interface{}                         `json:"custom,omitempty"`
+	Locale                  string                                         `json:"locale,omitempty"`
 	Customer                *CreateForNewSubscriptionCustomerParams        `json:"customer,omitempty"`
 	Discounts               []*CreateForNewSubscriptionDiscountParams      `json:"discounts,omitempty"`
 	BillingAddress          *CreateForNewSubscriptionBillingAddressParams  `json:"billing_address,omitempty"`
@@ -94,6 +94,7 @@ type CreateForExistingSubscriptionRequestParams struct {
 	PricingPage  *CreateForExistingSubscriptionPricingPageParams  `json:"pricing_page,omitempty"`
 	Subscription *CreateForExistingSubscriptionSubscriptionParams `json:"subscription,omitempty"`
 	Custom       map[string]interface{}                           `json:"custom,omitempty"`
+	Locale       string                                           `json:"locale,omitempty"`
 	Discounts    []*CreateForExistingSubscriptionDiscountParams   `json:"discounts,omitempty"`
 	ContractTerm *CreateForExistingSubscriptionContractTermParams `json:"contract_term,omitempty"`
 }

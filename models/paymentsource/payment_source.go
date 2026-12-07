@@ -36,7 +36,6 @@ type PaymentSource struct {
 	NetworkTransactionReference *NetworkTransactionReference `json:"network_transaction_reference"`
 	Deleted                     bool                         `json:"deleted"`
 	BusinessEntityId            string                       `json:"business_entity_id"`
-	BrandId                     string                       `json:"brand_id"`
 	Object                      string                       `json:"object"`
 }
 type Card struct {
@@ -125,9 +124,9 @@ type Mandate struct {
 	Object         string `json:"object"`
 }
 type NetworkTransactionReference struct {
-	OriginalNetworkTransactionId string `json:"original_network_transaction_id"`
-	TransactionLinkId            string `json:"transaction_link_id"`
-	Object                       string `json:"object"`
+	OriginalNetworkTransactionId        string `json:"original_network_transaction_id"`
+	OriginalMastercardTransactionLinkId string `json:"original_mastercard_transaction_link_id"`
+	Object                              string `json:"object"`
 }
 type CreateUsingTempTokenRequestParams struct {
 	CustomerId                  string                 `json:"customer_id"`
@@ -135,13 +134,11 @@ type CreateUsingTempTokenRequestParams struct {
 	Type                        enum.Type              `json:"type"`
 	TmpToken                    string                 `json:"tmp_token"`
 	IssuingCountry              string                 `json:"issuing_country,omitempty"`
-	BrandId                     string                 `json:"brand_id,omitempty"`
 	ReplacePrimaryPaymentSource *bool                  `json:"replace_primary_payment_source,omitempty"`
 	AdditionalInformation       map[string]interface{} `json:"additional_information,omitempty"`
 }
 type CreateUsingPermanentTokenRequestParams struct {
 	CustomerId                  string                                         `json:"customer_id"`
-	BrandId                     string                                         `json:"brand_id,omitempty"`
 	Type                        enum.Type                                      `json:"type"`
 	GatewayAccountId            string                                         `json:"gateway_account_id,omitempty"`
 	ReferenceId                 string                                         `json:"reference_id,omitempty"`
@@ -190,13 +187,11 @@ type CreateUsingPermanentTokenBillingAddressParams struct {
 }
 type CreateUsingTokenRequestParams struct {
 	CustomerId                  string `json:"customer_id"`
-	BrandId                     string `json:"brand_id,omitempty"`
 	ReplacePrimaryPaymentSource *bool  `json:"replace_primary_payment_source,omitempty"`
 	TokenId                     string `json:"token_id"`
 }
 type CreateUsingPaymentIntentRequestParams struct {
 	CustomerId                  string                                       `json:"customer_id"`
-	BrandId                     string                                       `json:"brand_id,omitempty"`
 	PaymentIntent               *CreateUsingPaymentIntentPaymentIntentParams `json:"payment_intent,omitempty"`
 	ReplacePrimaryPaymentSource *bool                                        `json:"replace_primary_payment_source,omitempty"`
 }
@@ -212,7 +207,6 @@ type CreateUsingPaymentIntentPaymentIntentParams struct {
 }
 type CreateVoucherPaymentSourceRequestParams struct {
 	CustomerId           string                                                `json:"customer_id"`
-	BrandId              string                                                `json:"brand_id,omitempty"`
 	VoucherPaymentSource *CreateVoucherPaymentSourceVoucherPaymentSourceParams `json:"voucher_payment_source,omitempty"`
 }
 type CreateVoucherPaymentSourceVoucherPaymentSourceParams struct {
@@ -223,7 +217,6 @@ type CreateVoucherPaymentSourceVoucherPaymentSourceParams struct {
 }
 type CreateCardRequestParams struct {
 	CustomerId                  string                `json:"customer_id"`
-	BrandId                     string                `json:"brand_id,omitempty"`
 	Card                        *CreateCardCardParams `json:"card,omitempty"`
 	ReplacePrimaryPaymentSource *bool                 `json:"replace_primary_payment_source,omitempty"`
 }
@@ -247,7 +240,6 @@ type CreateCardCardParams struct {
 }
 type CreateBankAccountRequestParams struct {
 	CustomerId                  string                              `json:"customer_id"`
-	BrandId                     string                              `json:"brand_id,omitempty"`
 	BankAccount                 *CreateBankAccountBankAccountParams `json:"bank_account,omitempty"`
 	IssuingCountry              string                              `json:"issuing_country,omitempty"`
 	ReplacePrimaryPaymentSource *bool                               `json:"replace_primary_payment_source,omitempty"`

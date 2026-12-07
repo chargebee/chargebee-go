@@ -55,6 +55,12 @@ func Items(params *export.ItemsRequestParams) chargebee.Request {
 func ItemPrices(params *export.ItemPricesRequestParams) chargebee.Request {
 	return chargebee.Send("POST", fmt.Sprintf("/exports/item_prices"), params).SetIdempotency(true)
 }
+func Features(params *export.FeaturesRequestParams) chargebee.Request {
+	return chargebee.Send("POST", fmt.Sprintf("/exports/features"), params).SetIdempotency(true)
+}
+func Entitlements(params *export.EntitlementsRequestParams) chargebee.Request {
+	return chargebee.Send("POST", fmt.Sprintf("/exports/entitlements"), params).SetIdempotency(true)
+}
 func AttachedItems(params *export.AttachedItemsRequestParams) chargebee.Request {
 	return chargebee.Send("POST", fmt.Sprintf("/exports/attached_items"), params).SetIdempotency(true)
 }

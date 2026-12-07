@@ -204,6 +204,7 @@ const (
 	EventTypeRecordPurchaseFailed                                    EventType = "record_purchase_failed"
 	EventTypeRefundFailed                                            EventType = "refund_failed"
 	EventTypeRefundInitiated                                         EventType = "refund_initiated"
+	EventTypeRetrySegmentAssigned                                    EventType = "retry_segment_assigned"
 	EventTypeRuleCreated                                             EventType = "rule_created"
 	EventTypeRuleDeleted                                             EventType = "rule_deleted"
 	EventTypeRuleUpdated                                             EventType = "rule_updated"

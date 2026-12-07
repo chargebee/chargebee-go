@@ -417,6 +417,8 @@ type WebhookHandler struct {
 
 	OnRefundInitiated func(RefundInitiatedEvent) error
 
+	OnRetrySegmentAssigned func(RetrySegmentAssignedEvent) error
+
 	OnRuleCreated func(RuleCreatedEvent) error
 
 	OnRuleDeleted func(RuleDeletedEvent) error
@@ -2783,6 +2785,17 @@ func (h *WebhookHandler) ParseAndDispatch(body []byte) error {
 				return err
 			}
 			return h.OnRefundInitiated(e)
+		} else {
+			return h.handleUnhandledEvent(eventType, body)
+		}
+
+	case enum.EventTypeRetrySegmentAssigned:
+		if h.OnRetrySegmentAssigned != nil {
+			var e RetrySegmentAssignedEvent
+			if err := json.Unmarshal(body, &e); err != nil {
+				return err
+			}
+			return h.OnRetrySegmentAssigned(e)
 		} else {
 			return h.handleUnhandledEvent(eventType, body)
 		}

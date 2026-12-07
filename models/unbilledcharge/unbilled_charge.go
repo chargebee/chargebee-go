@@ -99,6 +99,8 @@ type CreateItemPriceParams struct {
 	UnitPriceInDecimal string `json:"unit_price_in_decimal,omitempty"`
 	DateFrom           *int64 `json:"date_from,omitempty"`
 	DateTo             *int64 `json:"date_to,omitempty"`
+	Description        string `json:"description,omitempty"`
+	EntityDescription  string `json:"entity_description,omitempty"`
 }
 type CreateItemTierParams struct {
 	ItemPriceId           string           `json:"item_price_id,omitempty"`
@@ -112,6 +114,7 @@ type CreateItemTierParams struct {
 	PackageSize           *int32           `json:"package_size,omitempty"`
 }
 type CreateChargeParams struct {
+	EntityDescription      string               `json:"entity_description,omitempty"`
 	Amount                 *int64               `json:"amount,omitempty"`
 	AmountInDecimal        string               `json:"amount_in_decimal,omitempty"`
 	Description            string               `json:"description,omitempty"`
