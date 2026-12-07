@@ -23,9 +23,9 @@ type PricingPageSessionCreateForNewSubscriptionRequest struct {
 	PricingPage             *PricingPageSessionCreateForNewSubscriptionPricingPage     `json:"pricing_page,omitempty"`
 	Subscription            *PricingPageSessionCreateForNewSubscriptionSubscription    `json:"subscription,omitempty"`
 	BusinessEntityId        string                                                     `json:"business_entity_id,omitempty"`
-	BrandId                 string                                                     `json:"brand_id,omitempty"`
 	AutoSelectLocalCurrency *bool                                                      `json:"auto_select_local_currency,omitempty"`
 	Custom                  map[string]interface{}                                     `json:"custom,omitempty"`
+	Locale                  string                                                     `json:"locale,omitempty"`
 	Customer                *PricingPageSessionCreateForNewSubscriptionCustomer        `json:"customer,omitempty"`
 	Discounts               []*PricingPageSessionCreateForNewSubscriptionDiscount      `json:"discounts,omitempty"`
 	BillingAddress          *PricingPageSessionCreateForNewSubscriptionBillingAddress  `json:"billing_address,omitempty"`
@@ -111,6 +111,7 @@ type PricingPageSessionCreateForExistingSubscriptionRequest struct {
 	PricingPage  *PricingPageSessionCreateForExistingSubscriptionPricingPage  `json:"pricing_page,omitempty"`
 	Subscription *PricingPageSessionCreateForExistingSubscriptionSubscription `json:"subscription,omitempty"`
 	Custom       map[string]interface{}                                       `json:"custom,omitempty"`
+	Locale       string                                                       `json:"locale,omitempty"`
 	Discounts    []*PricingPageSessionCreateForExistingSubscriptionDiscount   `json:"discounts,omitempty"`
 	ContractTerm *PricingPageSessionCreateForExistingSubscriptionContractTerm `json:"contract_term,omitempty"`
 	apiRequest   `json:"-" form:"-"`

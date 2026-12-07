@@ -139,6 +139,7 @@ type Coupon struct {
 	AddonIds               []string                        `json:"addon_ids"`
 	ItemConstraints        []*CouponItemConstraint         `json:"item_constraints"`
 	ItemConstraintCriteria []*CouponItemConstraintCriteria `json:"item_constraint_criteria"`
+	AccountingDetail       *CouponAccountingDetail         `json:"accounting_detail"`
 	Redemptions            int32                           `json:"redemptions"`
 	InvoiceNotes           string                          `json:"invoice_notes"`
 	MetaData               json.RawMessage                 `json:"meta_data"`
@@ -168,6 +169,16 @@ type CouponItemConstraintCriteria struct {
 	ItemFamilyIds    json.RawMessage                      `json:"item_family_ids"`
 	ItemPricePeriods json.RawMessage                      `json:"item_price_periods"`
 	Object           string                               `json:"object"`
+}
+
+type CouponAccountingDetail struct {
+	Sku                 string `json:"sku"`
+	AccountingCode      string `json:"accounting_code"`
+	AccountingCategory1 string `json:"accounting_category1"`
+	AccountingCategory2 string `json:"accounting_category2"`
+	AccountingCategory3 string `json:"accounting_category3"`
+	AccountingCategory4 string `json:"accounting_category4"`
+	Object              string `json:"object"`
 }
 
 type CouponCouponConstraint struct {
@@ -228,6 +239,7 @@ type CouponCreateForItemsRequest struct {
 	PeriodUnit             PeriodUnit                                    `json:"period_unit,omitempty"`
 	ItemConstraints        []*CouponCreateForItemsItemConstraint         `json:"item_constraints,omitempty"`
 	ItemConstraintCriteria []*CouponCreateForItemsItemConstraintCriteria `json:"item_constraint_criteria,omitempty"`
+	AccountingDetail       *CouponCreateForItemsAccountingDetail         `json:"accounting_detail,omitempty"`
 	Status                 CouponStatus                                  `json:"status,omitempty"`
 	CouponConstraints      []*CouponCreateForItemsCouponConstraint       `json:"coupon_constraints,omitempty"`
 	apiRequest             `json:"-" form:"-"`
@@ -246,6 +258,15 @@ type CouponCreateForItemsItemConstraintCriteria struct {
 	ItemFamilyIds    []interface{}                        `json:"item_family_ids,omitempty"`
 	Currencies       []interface{}                        `json:"currencies,omitempty"`
 	ItemPricePeriods []interface{}                        `json:"item_price_periods,omitempty"`
+}
+
+type CouponCreateForItemsAccountingDetail struct {
+	Sku                 string `json:"sku,omitempty"`
+	AccountingCode      string `json:"accounting_code,omitempty"`
+	AccountingCategory1 string `json:"accounting_category1,omitempty"`
+	AccountingCategory2 string `json:"accounting_category2,omitempty"`
+	AccountingCategory3 string `json:"accounting_category3,omitempty"`
+	AccountingCategory4 string `json:"accounting_category4,omitempty"`
 }
 
 type CouponCreateForItemsCouponConstraint struct {
@@ -275,6 +296,7 @@ type CouponUpdateForItemsRequest struct {
 	PeriodUnit             PeriodUnit                                    `json:"period_unit,omitempty"`
 	ItemConstraints        []*CouponUpdateForItemsItemConstraint         `json:"item_constraints,omitempty"`
 	ItemConstraintCriteria []*CouponUpdateForItemsItemConstraintCriteria `json:"item_constraint_criteria,omitempty"`
+	AccountingDetail       *CouponUpdateForItemsAccountingDetail         `json:"accounting_detail,omitempty"`
 	CouponConstraints      []*CouponUpdateForItemsCouponConstraint       `json:"coupon_constraints,omitempty"`
 	apiRequest             `json:"-" form:"-"`
 }
@@ -292,6 +314,15 @@ type CouponUpdateForItemsItemConstraintCriteria struct {
 	ItemFamilyIds    []interface{}                        `json:"item_family_ids,omitempty"`
 	Currencies       []interface{}                        `json:"currencies,omitempty"`
 	ItemPricePeriods []interface{}                        `json:"item_price_periods,omitempty"`
+}
+
+type CouponUpdateForItemsAccountingDetail struct {
+	Sku                 string `json:"sku,omitempty"`
+	AccountingCode      string `json:"accounting_code,omitempty"`
+	AccountingCategory1 string `json:"accounting_category1,omitempty"`
+	AccountingCategory2 string `json:"accounting_category2,omitempty"`
+	AccountingCategory3 string `json:"accounting_category3,omitempty"`
+	AccountingCategory4 string `json:"accounting_category4,omitempty"`
 }
 
 type CouponUpdateForItemsCouponConstraint struct {

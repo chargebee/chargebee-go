@@ -49,6 +49,15 @@ const (
 	HostedPageContractTermActionAtTermEndCancel    HostedPageContractTermActionAtTermEnd = "cancel"
 )
 
+type HostedPageAllowedBillingFrequencyPeriodUnit string
+
+const (
+	HostedPageAllowedBillingFrequencyPeriodUnitDay   HostedPageAllowedBillingFrequencyPeriodUnit = "day"
+	HostedPageAllowedBillingFrequencyPeriodUnitWeek  HostedPageAllowedBillingFrequencyPeriodUnit = "week"
+	HostedPageAllowedBillingFrequencyPeriodUnitMonth HostedPageAllowedBillingFrequencyPeriodUnit = "month"
+	HostedPageAllowedBillingFrequencyPeriodUnitYear  HostedPageAllowedBillingFrequencyPeriodUnit = "year"
+)
+
 type HostedPage struct {
 	Id    string          `json:"id"`
 	Type  HostedPageType  `json:"type"`
@@ -297,26 +306,27 @@ type HostedPageCheckoutOneTimeShippingAddress struct {
 }
 
 type HostedPageCheckoutOneTimeForItemsRequest struct {
-	BusinessEntityId  string                                               `json:"business_entity_id,omitempty"`
-	BrandId           string                                               `json:"brand_id,omitempty"`
-	Layout            Layout                                               `json:"layout,omitempty"`
-	Customer          *HostedPageCheckoutOneTimeForItemsCustomer           `json:"customer,omitempty"`
-	ItemPrices        []*HostedPageCheckoutOneTimeForItemsItemPrice        `json:"item_prices,omitempty"`
-	ItemTiers         []*HostedPageCheckoutOneTimeForItemsItemTier         `json:"item_tiers,omitempty"`
-	Charges           []*HostedPageCheckoutOneTimeForItemsCharge           `json:"charges,omitempty"`
-	Discounts         []*HostedPageCheckoutOneTimeForItemsDiscount         `json:"discounts,omitempty"`
-	InvoiceNote       string                                               `json:"invoice_note,omitempty"`
-	Invoice           *HostedPageCheckoutOneTimeForItemsInvoice            `json:"invoice,omitempty"`
-	CouponIds         []string                                             `json:"coupon_ids,omitempty"`
-	CurrencyCode      string                                               `json:"currency_code,omitempty"`
-	Card              *HostedPageCheckoutOneTimeForItemsCard               `json:"card,omitempty"`
-	EntityIdentifiers []*HostedPageCheckoutOneTimeForItemsEntityIdentifier `json:"entity_identifiers,omitempty"`
-	RedirectUrl       string                                               `json:"redirect_url,omitempty"`
-	CancelUrl         string                                               `json:"cancel_url,omitempty"`
-	PassThruContent   string                                               `json:"pass_thru_content,omitempty"`
-	BillingAddress    *HostedPageCheckoutOneTimeForItemsBillingAddress     `json:"billing_address,omitempty"`
-	ShippingAddress   *HostedPageCheckoutOneTimeForItemsShippingAddress    `json:"shipping_address,omitempty"`
-	apiRequest        `json:"-" form:"-"`
+	BusinessEntityId           string                                               `json:"business_entity_id,omitempty"`
+	BrandId                    string                                               `json:"brand_id,omitempty"`
+	Layout                     Layout                                               `json:"layout,omitempty"`
+	Customer                   *HostedPageCheckoutOneTimeForItemsCustomer           `json:"customer,omitempty"`
+	ItemPrices                 []*HostedPageCheckoutOneTimeForItemsItemPrice        `json:"item_prices,omitempty"`
+	ItemTiers                  []*HostedPageCheckoutOneTimeForItemsItemTier         `json:"item_tiers,omitempty"`
+	Charges                    []*HostedPageCheckoutOneTimeForItemsCharge           `json:"charges,omitempty"`
+	Discounts                  []*HostedPageCheckoutOneTimeForItemsDiscount         `json:"discounts,omitempty"`
+	InvoiceNote                string                                               `json:"invoice_note,omitempty"`
+	Invoice                    *HostedPageCheckoutOneTimeForItemsInvoice            `json:"invoice,omitempty"`
+	CouponIds                  []string                                             `json:"coupon_ids,omitempty"`
+	CurrencyCode               string                                               `json:"currency_code,omitempty"`
+	Card                       *HostedPageCheckoutOneTimeForItemsCard               `json:"card,omitempty"`
+	EntityIdentifiers          []*HostedPageCheckoutOneTimeForItemsEntityIdentifier `json:"entity_identifiers,omitempty"`
+	RedirectUrl                string                                               `json:"redirect_url,omitempty"`
+	CancelUrl                  string                                               `json:"cancel_url,omitempty"`
+	PassThruContent            string                                               `json:"pass_thru_content,omitempty"`
+	AllowOfflinePaymentMethods *bool                                                `json:"allow_offline_payment_methods,omitempty"`
+	BillingAddress             *HostedPageCheckoutOneTimeForItemsBillingAddress     `json:"billing_address,omitempty"`
+	ShippingAddress            *HostedPageCheckoutOneTimeForItemsShippingAddress    `json:"shipping_address,omitempty"`
+	apiRequest                 `json:"-" form:"-"`
 }
 
 func (r *HostedPageCheckoutOneTimeForItemsRequest) payload() any { return r }
@@ -549,8 +559,8 @@ type HostedPageCheckoutNewForItemsEntityIdentifier struct {
 }
 
 type HostedPageCheckoutNewForItemsAllowedBillingFrequency struct {
-	Period     *int32     `json:"period,omitempty"`
-	PeriodUnit PeriodUnit `json:"period_unit,omitempty"`
+	Period     *int32                                      `json:"period,omitempty"`
+	PeriodUnit HostedPageAllowedBillingFrequencyPeriodUnit `json:"period_unit,omitempty"`
 }
 
 type HostedPageCheckoutNewForItemsBillingAddress struct {
@@ -785,8 +795,8 @@ type HostedPageCheckoutExistingForItemsCard struct {
 }
 
 type HostedPageCheckoutExistingForItemsAllowedBillingFrequency struct {
-	Period     *int32     `json:"period,omitempty"`
-	PeriodUnit PeriodUnit `json:"period_unit,omitempty"`
+	Period     *int32                                      `json:"period,omitempty"`
+	PeriodUnit HostedPageAllowedBillingFrequencyPeriodUnit `json:"period_unit,omitempty"`
 }
 
 type HostedPageCheckoutExistingForItemsContractTerm struct {
@@ -978,8 +988,8 @@ type HostedPageCheckoutGiftForItemsItemTier struct {
 }
 
 type HostedPageCheckoutGiftForItemsAllowedBillingFrequency struct {
-	Period     *int32     `json:"period,omitempty"`
-	PeriodUnit PeriodUnit `json:"period_unit,omitempty"`
+	Period     *int32                                      `json:"period,omitempty"`
+	PeriodUnit HostedPageAllowedBillingFrequencyPeriodUnit `json:"period_unit,omitempty"`
 }
 
 type HostedPageClaimGiftRequest struct {

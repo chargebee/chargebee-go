@@ -13,10 +13,9 @@ const (
 )
 
 type Execution struct {
-	Status          ExecutionStatus `json:"status"`
-	CreatedAt       int64           `json:"created_at"`
-	Result          json.RawMessage `json:"result"`
-	ErrorDetail     json.RawMessage `json:"error_detail"`
-	RevisionVersion int64           `json:"revision_version"`
-	Object          string          `json:"object"`
+	Status      ExecutionStatus `json:"status"`
+	CreatedAt   int64           `json:"created_at"`
+	Result      json.RawMessage `json:"result"`
+	ErrorDetail json.RawMessage `json:"error_detail"`
+	Object      string          `json:"object"`
 }

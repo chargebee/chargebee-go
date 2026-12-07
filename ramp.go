@@ -68,6 +68,7 @@ type RampItemsToAdd struct {
 	ChargeOnce            bool           `json:"charge_once"`
 	ChargeOnOption        ChargeOnOption `json:"charge_on_option"`
 	Description           string         `json:"description"`
+	ProrationType         ProrationType  `json:"proration_type"`
 	ChargeOnEvent         ChargeOnEvent  `json:"charge_on_event"`
 	Object                string         `json:"object"`
 }
@@ -89,6 +90,7 @@ type RampItemsToUpdate struct {
 	ChargeOnce            bool           `json:"charge_once"`
 	ChargeOnOption        ChargeOnOption `json:"charge_on_option"`
 	Description           string         `json:"description"`
+	ProrationType         ProrationType  `json:"proration_type"`
 	ChargeOnEvent         ChargeOnEvent  `json:"charge_on_event"`
 	Object                string         `json:"object"`
 }
@@ -102,6 +104,7 @@ type RampCouponsToAdd struct {
 type RampDiscountsToAdd struct {
 	Id            string                 `json:"id"`
 	InvoiceName   string                 `json:"invoice_name"`
+	Description   string                 `json:"description"`
 	Type          RampDiscountsToAddType `json:"type"`
 	Percentage    float64                `json:"percentage"`
 	Amount        int64                  `json:"amount"`
@@ -182,6 +185,7 @@ type RampCreateForSubscriptionItemsToAdd struct {
 	ChargeOnce         *bool          `json:"charge_once,omitempty"`
 	ChargeOnOption     ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string         `json:"description,omitempty"`
+	ProrationType      ProrationType  `json:"proration_type,omitempty"`
 }
 
 type RampCreateForSubscriptionItemsToUpdate struct {
@@ -196,6 +200,7 @@ type RampCreateForSubscriptionItemsToUpdate struct {
 	ChargeOnce         *bool          `json:"charge_once,omitempty"`
 	ChargeOnOption     ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string         `json:"description,omitempty"`
+	ProrationType      ProrationType  `json:"proration_type,omitempty"`
 }
 
 type RampCreateForSubscriptionItemTier struct {
@@ -225,6 +230,7 @@ type RampCreateForSubscriptionDiscountsToAdd struct {
 	PeriodUnit    PeriodUnit   `json:"period_unit,omitempty"`
 	IncludedInMrr *bool        `json:"included_in_mrr,omitempty"`
 	ItemPriceId   string       `json:"item_price_id,omitempty"`
+	Description   string       `json:"description,omitempty"`
 }
 
 type RampCreateForSubscriptionContractTerm struct {
@@ -267,6 +273,7 @@ type RampUpdateItemsToAdd struct {
 	ChargeOnce         *bool          `json:"charge_once,omitempty"`
 	ChargeOnOption     ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string         `json:"description,omitempty"`
+	ProrationType      ProrationType  `json:"proration_type,omitempty"`
 }
 
 type RampUpdateItemsToUpdate struct {
@@ -281,6 +288,7 @@ type RampUpdateItemsToUpdate struct {
 	ChargeOnce         *bool          `json:"charge_once,omitempty"`
 	ChargeOnOption     ChargeOnOption `json:"charge_on_option,omitempty"`
 	Description        string         `json:"description,omitempty"`
+	ProrationType      ProrationType  `json:"proration_type,omitempty"`
 }
 
 type RampUpdateItemTier struct {
@@ -310,6 +318,7 @@ type RampUpdateDiscountsToAdd struct {
 	PeriodUnit    PeriodUnit   `json:"period_unit,omitempty"`
 	IncludedInMrr *bool        `json:"included_in_mrr,omitempty"`
 	ItemPriceId   string       `json:"item_price_id,omitempty"`
+	Description   string       `json:"description,omitempty"`
 }
 
 type RampUpdateContractTerm struct {

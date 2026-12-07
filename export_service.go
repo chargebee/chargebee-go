@@ -162,6 +162,26 @@ func (s *ExportService) ItemPrices(req *ExportItemPricesRequest) (*ExportItemPri
 	return send[*ExportItemPricesResponse](req, s.config)
 }
 
+func (s *ExportService) Features(req *ExportFeaturesRequest) (*ExportFeaturesResponse, error) {
+	req.method = "POST"
+	req.path = "/exports/features"
+	req.isIdempotent = true
+	req.telemetryResource = "export"
+	req.telemetryOperation = "features"
+
+	return send[*ExportFeaturesResponse](req, s.config)
+}
+
+func (s *ExportService) Entitlements(req *ExportEntitlementsRequest) (*ExportEntitlementsResponse, error) {
+	req.method = "POST"
+	req.path = "/exports/entitlements"
+	req.isIdempotent = true
+	req.telemetryResource = "export"
+	req.telemetryOperation = "entitlements"
+
+	return send[*ExportEntitlementsResponse](req, s.config)
+}
+
 func (s *ExportService) AttachedItems(req *ExportAttachedItemsRequest) (*ExportAttachedItemsResponse, error) {
 	req.method = "POST"
 	req.path = "/exports/attached_items"

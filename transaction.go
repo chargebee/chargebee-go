@@ -223,6 +223,7 @@ type TransactionGatewayErrorDetail struct {
 
 type TransactionNetworkTransactionDetail struct {
 	NetworkTransactionId         string `json:"network_transaction_id"`
+	MastercardTransactionLinkId  string `json:"mastercard_transaction_link_id"`
 	OriginalNetworkTransactionId string `json:"original_network_transaction_id"`
 	Object                       string `json:"object"`
 }
