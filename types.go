@@ -2,6 +2,13 @@
 
 package chargebee
 
+type AccessMode string
+
+const (
+	AccessModeReadWrite AccessMode = "read_write"
+	AccessModeReadOnly  AccessMode = "read_only"
+)
+
 type AccountHolderType string
 
 const (
@@ -38,6 +45,13 @@ type AlarmStatus string
 const (
 	AlarmStatusWithinLimit AlarmStatus = "within_limit"
 	AlarmStatusInAlarm     AlarmStatus = "in_alarm"
+)
+
+type AllowedOperator string
+
+const (
+	AllowedOperatorIs AllowedOperator = "is"
+	AllowedOperatorIn AllowedOperator = "in"
 )
 
 type ApiVersion string
@@ -555,6 +569,12 @@ const (
 	OnEventContractTermination    OnEvent = "contract_termination"
 )
 
+type Operand string
+
+const (
+	OperandRequestSource Operand = "request_source"
+)
+
 type Operation string
 
 const (
@@ -761,6 +781,16 @@ const (
 	PeriodUnitYear  PeriodUnit = "year"
 )
 
+type PreferenceGroup string
+
+const (
+	PreferenceGroupUnbilledCharges                    PreferenceGroup = "unbilled_charges"
+	PreferenceGroupUpdateSubscriptions                PreferenceGroup = "update_subscriptions"
+	PreferenceGroupBackdatingSubscriptionsAndInvoices PreferenceGroup = "backdating_subscriptions_and_invoices"
+	PreferenceGroupSubscriptionReactivation           PreferenceGroup = "subscription_reactivation"
+	PreferenceGroupTrialEndActions                    PreferenceGroup = "trial_end_actions"
+)
+
 type PriceType string
 
 const (
@@ -847,6 +877,15 @@ const (
 	RetryEngineChargebee   RetryEngine = "chargebee"
 	RetryEngineFlexpay     RetryEngine = "flexpay"
 	RetryEngineSuccessplus RetryEngine = "successplus"
+)
+
+type RetryType string
+
+const (
+	RetryTypeAutoCollect      RetryType = "auto_collect"
+	RetryTypeOffline          RetryType = "offline"
+	RetryTypeDirectDebit      RetryType = "direct_debit"
+	RetryTypeRealTimePayments RetryType = "real_time_payments"
 )
 
 type Role string
@@ -1041,6 +1080,12 @@ const (
 	TypeP24                       Type = "p24"
 	TypeAffirmPay                 Type = "affirm_pay"
 	TypeRakutenPay                Type = "rakuten_pay"
+	TypeBoolean                   Type = "boolean"
+	TypeString                    Type = "string"
+	TypeNumeric                   Type = "numeric"
+	TypeTimestamp                 Type = "timestamp"
+	TypeDate                      Type = "date"
+	TypeList                      Type = "list"
 	TypeFreeTrial                 Type = "free_trial"
 	TypePayUpFront                Type = "pay_up_front"
 	TypePayAsYouGo                Type = "pay_as_you_go"
@@ -1312,6 +1357,7 @@ const (
 	EventTypeRecordPurchaseFailed                                    EventType = "record_purchase_failed"
 	EventTypeRefundFailed                                            EventType = "refund_failed"
 	EventTypeRefundInitiated                                         EventType = "refund_initiated"
+	EventTypeRetrySegmentAssigned                                    EventType = "retry_segment_assigned"
 	EventTypeRuleCreated                                             EventType = "rule_created"
 	EventTypeRuleDeleted                                             EventType = "rule_deleted"
 	EventTypeRuleUpdated                                             EventType = "rule_updated"

@@ -5,33 +5,43 @@ import (
 	"encoding/json"
 )
 
-type RetrySegmentConditionLogic string
-
-const (
-	RetrySegmentConditionLogicAnd RetrySegmentConditionLogic = "and"
-	RetrySegmentConditionLogicOr  RetrySegmentConditionLogic = "or"
-)
-
 type RetrySegment struct {
-	Id             string                     `json:"id"`
-	Name           string                     `json:"name"`
-	InvoiceId      string                     `json:"invoice_id"`
-	Enabled        bool                       `json:"enabled"`
-	Priority       int32                      `json:"priority"`
-	ConditionLogic RetrySegmentConditionLogic `json:"condition_logic"`
-	Criteria       json.RawMessage            `json:"criteria"`
-	RetrySettings  json.RawMessage            `json:"retry_settings"`
-	Object         string                     `json:"object"`
+	Id            string          `json:"id"`
+	Name          string          `json:"name"`
+	RetryType     RetryType       `json:"retry_type"`
+	Enabled       bool            `json:"enabled"`
+	Priority      int32           `json:"priority"`
+	Criteria      json.RawMessage `json:"criteria"`
+	RetrySettings json.RawMessage `json:"retry_settings"`
+	Object        string          `json:"object"`
 }
 
 type RetrySegmentRetrieveRequest struct {
-	InvoiceId  string `json:"invoice_id,omitempty"`
+	Id         string `json:"-" form:"-"`
 	apiRequest `json:"-" form:"-"`
 }
 
 func (r *RetrySegmentRetrieveRequest) payload() any { return r }
 
+type RetrySegmentListRequest struct {
+	Limit      *int32 `json:"limit,omitempty"`
+	Offset     string `json:"offset,omitempty"`
+	apiRequest `json:"-" form:"-"`
+}
+
+func (r *RetrySegmentListRequest) payload() any { return r }
+
 type RetrySegmentRetrieveResponse struct {
 	RetrySegment *RetrySegment `json:"retry_segment,omitempty"`
+	apiResponse
+}
+
+type RetrySegmentListRetrySegmentResponse struct {
+	RetrySegment *RetrySegment `json:"retry_segment,omitempty"`
+}
+
+type RetrySegmentListResponse struct {
+	List       []*RetrySegmentListRetrySegmentResponse `json:"list,omitempty"`
+	NextOffset string                                  `json:"next_offset,omitempty"`
 	apiResponse
 }

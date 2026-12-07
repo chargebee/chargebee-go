@@ -952,6 +952,12 @@ type OmnichannelSubscriptionItemUpgradedContent struct {
 	Customer *chargebee.Customer `json:"customer,omitempty"`
 }
 
+type RetrySegmentAssignedContent struct {
+	Invoice *chargebee.Invoice `json:"invoice,omitempty"`
+
+	InvoiceRetryContext *chargebee.InvoiceRetryContext `json:"invoice_retry_context,omitempty"`
+}
+
 type SubscriptionBusinessEntityChangedContent struct {
 	BusinessEntityTransfer *chargebee.BusinessEntityTransfer `json:"business_entity_transfer,omitempty"`
 
@@ -2602,6 +2608,12 @@ type BusinessRulesetActivatedEvent struct {
 type OmnichannelSubscriptionItemUpgradedEvent struct {
 	BaseEvent
 	Content *OmnichannelSubscriptionItemUpgradedContent `json:"content"`
+}
+
+// RetrySegmentAssignedEvent represents a retry_segment_assigned webhook event
+type RetrySegmentAssignedEvent struct {
+	BaseEvent
+	Content *RetrySegmentAssignedContent `json:"content"`
 }
 
 // SubscriptionBusinessEntityChangedEvent represents a subscription_business_entity_changed webhook event

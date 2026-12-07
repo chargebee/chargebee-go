@@ -497,6 +497,34 @@ type ExportItemPricesItemPrice struct {
 	Channel         *EnumFilter      `json:"channel,omitempty"`
 }
 
+type ExportFeaturesRequest struct {
+	Feature    *ExportFeaturesFeature `json:"feature,omitempty"`
+	apiRequest `json:"-" form:"-"`
+}
+
+func (r *ExportFeaturesRequest) payload() any { return r }
+
+type ExportFeaturesFeature struct {
+	Name    *StringFilter  `json:"name,omitempty"`
+	Id      *StringFilter  `json:"id,omitempty"`
+	Status  *EnumFilter    `json:"status,omitempty"`
+	Type    *EnumFilter    `json:"type,omitempty"`
+	Metered *BooleanFilter `json:"metered,omitempty"`
+}
+
+type ExportEntitlementsRequest struct {
+	Entitlement *ExportEntitlementsEntitlement `json:"entitlement,omitempty"`
+	apiRequest  `json:"-" form:"-"`
+}
+
+func (r *ExportEntitlementsRequest) payload() any { return r }
+
+type ExportEntitlementsEntitlement struct {
+	FeatureId  *StringFilter `json:"feature_id,omitempty"`
+	EntityType *EnumFilter   `json:"entity_type,omitempty"`
+	EntityId   *StringFilter `json:"entity_id,omitempty"`
+}
+
 type ExportAttachedItemsRequest struct {
 	AttachedItem *ExportAttachedItemsAttachedItem `json:"attached_item,omitempty"`
 	ItemType     *EnumFilter                      `json:"item_type,omitempty"`
@@ -631,6 +659,16 @@ type ExportItemsResponse struct {
 }
 
 type ExportItemPricesResponse struct {
+	Export *Export `json:"export,omitempty"`
+	apiResponse
+}
+
+type ExportFeaturesResponse struct {
+	Export *Export `json:"export,omitempty"`
+	apiResponse
+}
+
+type ExportEntitlementsResponse struct {
 	Export *Export `json:"export,omitempty"`
 	apiResponse
 }

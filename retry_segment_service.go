@@ -11,11 +11,21 @@ type RetrySegmentService struct {
 	config *ClientConfig
 }
 
-func (s *RetrySegmentService) Retrieve(id string, req *RetrySegmentRetrieveRequest) (*RetrySegmentRetrieveResponse, error) {
+func (s *RetrySegmentService) Retrieve(req *RetrySegmentRetrieveRequest) (*RetrySegmentRetrieveResponse, error) {
 	req.method = "GET"
-	req.path = fmt.Sprintf("/retry_segments/%v", url.PathEscape(id))
+	req.path = fmt.Sprintf("/retry_segments/%v", url.PathEscape(req.Id))
 	req.telemetryResource = "retrySegment"
 	req.telemetryOperation = "retrieve"
 
 	return send[*RetrySegmentRetrieveResponse](req, s.config)
+}
+
+func (s *RetrySegmentService) List(req *RetrySegmentListRequest) (*RetrySegmentListResponse, error) {
+	req.method = "GET"
+	req.path = "/retry_segments"
+	req.isListRequest = true
+	req.telemetryResource = "retrySegment"
+	req.telemetryOperation = "list"
+
+	return send[*RetrySegmentListResponse](req, s.config)
 }

@@ -21,6 +21,7 @@ type Client struct {
 	CouponCode                  *CouponCodeService
 	CouponSet                   *CouponSetService
 	CreditNote                  *CreditNoteService
+	CreditRate                  *CreditRateService
 	CreditUnit                  *CreditUnitService
 	Currency                    *CurrencyService
 	Customer                    *CustomerService
@@ -42,6 +43,7 @@ type Client struct {
 	HostedPage                  *HostedPageService
 	InAppSubscription           *InAppSubscriptionService
 	Invoice                     *InvoiceService
+	InvoiceRetryContext         *InvoiceRetryContextService
 	Item                        *ItemService
 	ItemEntitlement             *ItemEntitlementService
 	ItemFamily                  *ItemFamilyService
@@ -65,6 +67,8 @@ type Client struct {
 	PersonalizedOffer           *PersonalizedOfferService
 	Plan                        *PlanService
 	PortalSession               *PortalSessionService
+	Preference                  *PreferenceService
+	PreferenceDefinition        *PreferenceDefinitionService
 	PriceRamp                   *PriceRampService
 	PriceVariant                *PriceVariantService
 	PricingPageSession          *PricingPageSessionService
@@ -80,6 +84,7 @@ type Client struct {
 	Rule                        *RuleService
 	SiteMigrationDetail         *SiteMigrationDetailService
 	Subscription                *SubscriptionService
+	SubscriptionCreditRate      *SubscriptionCreditRateService
 	SubscriptionEntitlement     *SubscriptionEntitlementService
 	TimeMachine                 *TimeMachineService
 	Transaction                 *TransactionService
@@ -117,6 +122,7 @@ func NewClient(config *ClientConfig) *Client {
 		CouponCode:                  &CouponCodeService{config},
 		CouponSet:                   &CouponSetService{config},
 		CreditNote:                  &CreditNoteService{config},
+		CreditRate:                  &CreditRateService{config},
 		CreditUnit:                  &CreditUnitService{config},
 		Currency:                    &CurrencyService{config},
 		Customer:                    &CustomerService{config},
@@ -138,6 +144,7 @@ func NewClient(config *ClientConfig) *Client {
 		HostedPage:                  &HostedPageService{config},
 		InAppSubscription:           &InAppSubscriptionService{config},
 		Invoice:                     &InvoiceService{config},
+		InvoiceRetryContext:         &InvoiceRetryContextService{config},
 		Item:                        &ItemService{config},
 		ItemEntitlement:             &ItemEntitlementService{config},
 		ItemFamily:                  &ItemFamilyService{config},
@@ -161,6 +168,8 @@ func NewClient(config *ClientConfig) *Client {
 		PersonalizedOffer:           &PersonalizedOfferService{config},
 		Plan:                        &PlanService{config},
 		PortalSession:               &PortalSessionService{config},
+		Preference:                  &PreferenceService{config},
+		PreferenceDefinition:        &PreferenceDefinitionService{config},
 		PriceRamp:                   &PriceRampService{config},
 		PriceVariant:                &PriceVariantService{config},
 		PricingPageSession:          &PricingPageSessionService{config},
@@ -176,6 +185,7 @@ func NewClient(config *ClientConfig) *Client {
 		Rule:                        &RuleService{config},
 		SiteMigrationDetail:         &SiteMigrationDetailService{config},
 		Subscription:                &SubscriptionService{config},
+		SubscriptionCreditRate:      &SubscriptionCreditRateService{config},
 		SubscriptionEntitlement:     &SubscriptionEntitlementService{config},
 		TimeMachine:                 &TimeMachineService{config},
 		Transaction:                 &TransactionService{config},
