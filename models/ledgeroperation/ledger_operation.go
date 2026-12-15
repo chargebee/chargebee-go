@@ -23,6 +23,7 @@ type LedgerOperation struct {
 	CreatedAt                int64                        `json:"created_at"`
 	ModifiedAt               int64                        `json:"modified_at"`
 	Metadata                 json.RawMessage              `json:"metadata"`
+	SequenceNumber           int64                        `json:"sequence_number"`
 	Object                   string                       `json:"object"`
 }
 type ListLedgerOperationsRequestParams struct {

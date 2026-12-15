@@ -12,6 +12,7 @@ import (
 )
 
 type Subscription struct {
+	BrandId                           string                             `json:"brand_id"`
 	Id                                string                             `json:"id"`
 	CurrencyCode                      string                             `json:"currency_code"`
 	PlanId                            string                             `json:"plan_id"`
@@ -93,7 +94,6 @@ type Subscription struct {
 	Discounts             []*Discount            `json:"discounts"`
 	BusinessEntityId      string                 `json:"business_entity_id"`
 	Decommissioned        bool                   `json:"decommissioned"`
-	BrandId               string                 `json:"brand_id"`
 	CustomField           map[string]interface{} `json:"custom_field"`
 	Object                string                 `json:"object"`
 

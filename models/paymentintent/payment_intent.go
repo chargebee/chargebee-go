@@ -7,6 +7,7 @@ import (
 )
 
 type PaymentIntent struct {
+	BrandId               string                              `json:"brand_id"`
 	Id                    string                              `json:"id"`
 	Status                paymentIntentEnum.Status            `json:"status"`
 	CurrencyCode          string                              `json:"currency_code"`
@@ -28,7 +29,6 @@ type PaymentIntent struct {
 	PaymentAttempts       []*PaymentAttempt                   `json:"payment_attempts"`
 	PaymentIntentMetadata *PaymentIntentMetadata              `json:"payment_intent_metadata"`
 	BusinessEntityId      string                              `json:"business_entity_id"`
-	BrandId               string                              `json:"brand_id"`
 	Object                string                              `json:"object"`
 }
 type PaymentAttempt struct {

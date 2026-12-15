@@ -10,6 +10,7 @@ import (
 )
 
 type Customer struct {
+	BrandId                string                        `json:"brand_id"`
 	Id                     string                        `json:"id"`
 	FirstName              string                        `json:"first_name"`
 	LastName               string                        `json:"last_name"`
@@ -77,7 +78,6 @@ type Customer struct {
 	VatNumberPrefix                  string                  `json:"vat_number_prefix"`
 	EntityIdentifierScheme           string                  `json:"entity_identifier_scheme"`
 	EntityIdentifierStandard         string                  `json:"entity_identifier_standard"`
-	BrandId                          string                  `json:"brand_id"`
 	CustomField                      map[string]interface{}  `json:"custom_field"`
 	Consents                         map[string]interface{}  `json:"consents"`
 	Object                           string                  `json:"object"`

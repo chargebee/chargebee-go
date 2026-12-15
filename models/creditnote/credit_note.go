@@ -10,6 +10,7 @@ import (
 )
 
 type CreditNote struct {
+	BrandId                   string                    `json:"brand_id"`
 	Id                        string                    `json:"id"`
 	CustomerId                string                    `json:"customer_id"`
 	SubscriptionId            string                    `json:"subscription_id"`
@@ -56,7 +57,6 @@ type CreditNote struct {
 	CreateReasonCode          string                    `json:"create_reason_code"`
 	VatNumberPrefix           string                    `json:"vat_number_prefix"`
 	BusinessEntityId          string                    `json:"business_entity_id"`
-	BrandId                   string                    `json:"brand_id"`
 	ShippingAddress           *ShippingAddress          `json:"shipping_address"`
 	BillingAddress            *BillingAddress           `json:"billing_address"`
 	Einvoice                  *Einvoice                 `json:"einvoice"`

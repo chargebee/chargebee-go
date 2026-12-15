@@ -86,6 +86,7 @@ import (
 	"github.com/chargebee/chargebee-go/v3/models/ledgeroperation"
 	"github.com/chargebee/chargebee-go/v3/models/metadata"
 	"github.com/chargebee/chargebee-go/v3/models/meter"
+	"github.com/chargebee/chargebee-go/v3/models/meterconfiguration"
 	"github.com/chargebee/chargebee-go/v3/models/meteredfeature"
 	"github.com/chargebee/chargebee-go/v3/models/offerevent"
 	"github.com/chargebee/chargebee-go/v3/models/offerfulfillment"
@@ -267,6 +268,7 @@ type Result struct {
 	GroupByRecommendation                      *groupbyrecommendation.GroupByRecommendation                                           `json:"group_by_recommendation,omitempty"`
 	UsageEvent                                 *usageevent.UsageEvent                                                                 `json:"usage_event,omitempty"`
 	MeteredFeature                             *meteredfeature.MeteredFeature                                                         `json:"metered_feature,omitempty"`
+	MeterConfiguration                         *meterconfiguration.MeterConfiguration                                                 `json:"meter_configuration,omitempty"`
 	CustomDataSchema                           *customdataschema.CustomDataSchema                                                     `json:"custom_data_schema,omitempty"`
 	CustomData                                 *customdata.CustomData                                                                 `json:"custom_data,omitempty"`
 	UsageFile                                  *usagefile.UsageFile                                                                   `json:"usage_file,omitempty"`
