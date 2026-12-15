@@ -444,6 +444,10 @@ type BusinessRuleCreatedContent struct {
 	BusinessRule *chargebee.BusinessRule `json:"business_rule,omitempty"`
 }
 
+type QuoteSignatureUpdatedContent struct {
+	CpqQuoteSignature *chargebee.CpqQuoteSignature `json:"cpq_quote_signature,omitempty"`
+}
+
 type VaultTokenUpdatedContent struct {
 	VaultedPaymentMethod *chargebee.VaultedPaymentMethod `json:"vaulted_payment_method,omitempty"`
 }
@@ -478,6 +482,10 @@ type ItemEntitlementsUpdatedContent struct {
 
 type TokenConsumedContent struct {
 	Token *chargebee.Token `json:"token,omitempty"`
+}
+
+type QuoteSignatureSignedContent struct {
+	CpqQuoteSignature *chargebee.CpqQuoteSignature `json:"cpq_quote_signature,omitempty"`
 }
 
 type HierarchyDeletedContent struct {
@@ -777,6 +785,8 @@ type PaymentFailedContent struct {
 	Subscription *chargebee.Subscription `json:"subscription,omitempty"`
 
 	Card *chargebee.Card `json:"card,omitempty"`
+
+	PaymentIntent *chargebee.PaymentIntent `json:"payment_intent,omitempty"`
 }
 
 type CreditNoteDeletedContent struct {
@@ -1029,6 +1039,10 @@ type SubscriptionMovedOutContent struct {
 	Subscription *chargebee.Subscription `json:"subscription,omitempty"`
 }
 
+type QuoteSignatureCancelledContent struct {
+	CpqQuoteSignature *chargebee.CpqQuoteSignature `json:"cpq_quote_signature,omitempty"`
+}
+
 type PaymentScheduleSchemeCreatedContent struct {
 	PaymentScheduleScheme *chargebee.PaymentScheduleScheme `json:"payment_schedule_scheme,omitempty"`
 }
@@ -1057,6 +1071,8 @@ type PaymentInitiatedContent struct {
 	Subscription *chargebee.Subscription `json:"subscription,omitempty"`
 
 	Card *chargebee.Card `json:"card,omitempty"`
+
+	PaymentIntent *chargebee.PaymentIntent `json:"payment_intent,omitempty"`
 }
 
 type FeatureArchivedContent struct {
@@ -1256,6 +1272,8 @@ type PaymentSucceededContent struct {
 	Subscription *chargebee.Subscription `json:"subscription,omitempty"`
 
 	Card *chargebee.Card `json:"card,omitempty"`
+
+	PaymentIntent *chargebee.PaymentIntent `json:"payment_intent,omitempty"`
 }
 
 type SubscriptionCanceledWithBackdatingContent struct {
@@ -1461,6 +1479,10 @@ type VaultTokenCreatedContent struct {
 	VaultedPaymentMethod *chargebee.VaultedPaymentMethod `json:"vaulted_payment_method,omitempty"`
 }
 
+type QuoteSignatureCreatedContent struct {
+	CpqQuoteSignature *chargebee.CpqQuoteSignature `json:"cpq_quote_signature,omitempty"`
+}
+
 type EinvoiceUpdatedContent struct {
 	Einvoice *chargebee.Einvoice `json:"einvoice,omitempty"`
 }
@@ -1636,6 +1658,10 @@ type OmnichannelSubscriptionItemDunningStartedContent struct {
 	OmnichannelSubscriptionItem *chargebee.OmnichannelSubscriptionItem `json:"omnichannel_subscription_item,omitempty"`
 
 	Customer *chargebee.Customer `json:"customer,omitempty"`
+}
+
+type QuoteSignatureDeclinedContent struct {
+	CpqQuoteSignature *chargebee.CpqQuoteSignature `json:"cpq_quote_signature,omitempty"`
 }
 
 type OmnichannelSubscriptionItemChangeScheduledContent struct {
@@ -2118,6 +2144,12 @@ type BusinessRuleCreatedEvent struct {
 	Content *BusinessRuleCreatedContent `json:"content"`
 }
 
+// QuoteSignatureUpdatedEvent represents a quote_signature_updated webhook event
+type QuoteSignatureUpdatedEvent struct {
+	BaseEvent
+	Content *QuoteSignatureUpdatedContent `json:"content"`
+}
+
 // VaultTokenUpdatedEvent represents a vault_token_updated webhook event
 type VaultTokenUpdatedEvent struct {
 	BaseEvent
@@ -2152,6 +2184,12 @@ type ItemEntitlementsUpdatedEvent struct {
 type TokenConsumedEvent struct {
 	BaseEvent
 	Content *TokenConsumedContent `json:"content"`
+}
+
+// QuoteSignatureSignedEvent represents a quote_signature_signed webhook event
+type QuoteSignatureSignedEvent struct {
+	BaseEvent
+	Content *QuoteSignatureSignedContent `json:"content"`
 }
 
 // HierarchyDeletedEvent represents a hierarchy_deleted webhook event
@@ -2694,6 +2732,12 @@ type SubscriptionMovedOutEvent struct {
 	Content *SubscriptionMovedOutContent `json:"content"`
 }
 
+// QuoteSignatureCancelledEvent represents a quote_signature_cancelled webhook event
+type QuoteSignatureCancelledEvent struct {
+	BaseEvent
+	Content *QuoteSignatureCancelledContent `json:"content"`
+}
+
 // PaymentScheduleSchemeCreatedEvent represents a payment_schedule_scheme_created webhook event
 type PaymentScheduleSchemeCreatedEvent struct {
 	BaseEvent
@@ -3090,6 +3134,12 @@ type VaultTokenCreatedEvent struct {
 	Content *VaultTokenCreatedContent `json:"content"`
 }
 
+// QuoteSignatureCreatedEvent represents a quote_signature_created webhook event
+type QuoteSignatureCreatedEvent struct {
+	BaseEvent
+	Content *QuoteSignatureCreatedContent `json:"content"`
+}
+
 // EinvoiceUpdatedEvent represents a einvoice_updated webhook event
 type EinvoiceUpdatedEvent struct {
 	BaseEvent
@@ -3280,6 +3330,12 @@ type SalesOrderUpdatedEvent struct {
 type OmnichannelSubscriptionItemDunningStartedEvent struct {
 	BaseEvent
 	Content *OmnichannelSubscriptionItemDunningStartedContent `json:"content"`
+}
+
+// QuoteSignatureDeclinedEvent represents a quote_signature_declined webhook event
+type QuoteSignatureDeclinedEvent struct {
+	BaseEvent
+	Content *QuoteSignatureDeclinedContent `json:"content"`
 }
 
 // OmnichannelSubscriptionItemChangeScheduledEvent represents a omnichannel_subscription_item_change_scheduled webhook event

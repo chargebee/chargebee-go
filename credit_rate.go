@@ -23,26 +23,79 @@ const (
 	CreditRateChangeOptionImmediately   CreditRateChangeOption = "immediately"
 )
 
+type CreditRateVersionStatus string
+
+const (
+	CreditRateVersionStatusScheduled  CreditRateVersionStatus = "scheduled"
+	CreditRateVersionStatusCurrent    CreditRateVersionStatus = "current"
+	CreditRateVersionStatusSuperseded CreditRateVersionStatus = "superseded"
+)
+
+type CreditRateScheduledCreditRateStatus string
+
+const (
+	CreditRateScheduledCreditRateStatusActive   CreditRateScheduledCreditRateStatus = "active"
+	CreditRateScheduledCreditRateStatusArchived CreditRateScheduledCreditRateStatus = "archived"
+)
+
+type CreditRateScheduledCreditRateConversionModel string
+
+const (
+	CreditRateScheduledCreditRateConversionModelUnit    CreditRateScheduledCreditRateConversionModel = "unit"
+	CreditRateScheduledCreditRateConversionModelPackage CreditRateScheduledCreditRateConversionModel = "package"
+)
+
+type CreditRateScheduledCreditRateChangeOption string
+
+const (
+	CreditRateScheduledCreditRateChangeOptionGrandfathered CreditRateScheduledCreditRateChangeOption = "grandfathered"
+	CreditRateScheduledCreditRateChangeOptionEndOfTerm     CreditRateScheduledCreditRateChangeOption = "end_of_term"
+	CreditRateScheduledCreditRateChangeOptionImmediately   CreditRateScheduledCreditRateChangeOption = "immediately"
+)
+
 type CreditRate struct {
-	Id               string                    `json:"id"`
-	MeteredFeatureId string                    `json:"metered_feature_id"`
-	CreditUnitId     string                    `json:"credit_unit_id"`
-	Unit             string                    `json:"unit"`
-	Status           CreditRateStatus          `json:"status"`
-	ConversionModel  CreditRateConversionModel `json:"conversion_model"`
-	PackageSize      float64                   `json:"package_size"`
-	CreditCost       float64                   `json:"credit_cost"`
-	ChangeOption     CreditRateChangeOption    `json:"change_option"`
-	EffectiveFrom    int64                     `json:"effective_from"`
-	EffectiveTo      int64                     `json:"effective_to"`
-	Version          int64                     `json:"version"`
-	ResourceVersion  int64                     `json:"resource_version"`
-	UpdatedAt        int64                     `json:"updated_at"`
-	Note             string                    `json:"note"`
-	CreatedBy        string                    `json:"created_by"`
-	CreatedAt        int64                     `json:"created_at"`
-	UpdatedBy        string                    `json:"updated_by"`
-	Object           string                    `json:"object"`
+	Id                  string                         `json:"id"`
+	MeteredFeatureId    string                         `json:"metered_feature_id"`
+	CreditUnitId        string                         `json:"credit_unit_id"`
+	Unit                string                         `json:"unit"`
+	Status              CreditRateStatus               `json:"status"`
+	ConversionModel     CreditRateConversionModel      `json:"conversion_model"`
+	PackageSize         float64                        `json:"package_size"`
+	CreditCost          float64                        `json:"credit_cost"`
+	ChangeOption        CreditRateChangeOption         `json:"change_option"`
+	EffectiveFrom       int64                          `json:"effective_from"`
+	EffectiveTo         int64                          `json:"effective_to"`
+	Version             int64                          `json:"version"`
+	ResourceVersion     int64                          `json:"resource_version"`
+	UpdatedAt           int64                          `json:"updated_at"`
+	Note                string                         `json:"note"`
+	CreatedBy           string                         `json:"created_by"`
+	CreatedAt           int64                          `json:"created_at"`
+	UpdatedBy           string                         `json:"updated_by"`
+	VersionStatus       CreditRateVersionStatus        `json:"version_status"`
+	ScheduledCreditRate *CreditRateScheduledCreditRate `json:"scheduled_credit_rate"`
+	Object              string                         `json:"object"`
+}
+
+type CreditRateScheduledCreditRate struct {
+	Id               string                                       `json:"id"`
+	MeteredFeatureId string                                       `json:"metered_feature_id"`
+	CreditUnitId     string                                       `json:"credit_unit_id"`
+	Unit             string                                       `json:"unit"`
+	Status           CreditRateScheduledCreditRateStatus          `json:"status"`
+	ConversionModel  CreditRateScheduledCreditRateConversionModel `json:"conversion_model"`
+	PackageSize      float64                                      `json:"package_size"`
+	CreditCost       float64                                      `json:"credit_cost"`
+	ChangeOption     CreditRateScheduledCreditRateChangeOption    `json:"change_option"`
+	EffectiveFrom    int64                                        `json:"effective_from"`
+	EffectiveTo      int64                                        `json:"effective_to"`
+	Version          int64                                        `json:"version"`
+	UpdatedAt        int64                                        `json:"updated_at"`
+	Note             string                                       `json:"note"`
+	CreatedBy        string                                       `json:"created_by"`
+	CreatedAt        int64                                        `json:"created_at"`
+	UpdatedBy        string                                       `json:"updated_by"`
+	Object           string                                       `json:"object"`
 }
 
 type CreditRateCreateCreditRateRequest struct {
@@ -58,6 +111,7 @@ func (r *CreditRateCreateCreditRateRequest) payload() any { return r }
 
 type CreditRateUpdateCreditRateRequest struct {
 	ChangeOption    CreditRateChangeOption    `json:"change_option"`
+	EffectiveFrom   *int64                    `json:"effective_from,omitempty"`
 	ConversionModel CreditRateConversionModel `json:"conversion_model,omitempty"`
 	PackageSize     *float64                  `json:"package_size,omitempty"`
 	CreditCost      *float64                  `json:"credit_cost,omitempty"`
@@ -74,31 +128,12 @@ type CreditRateRetrieveCreditRateRequest struct {
 
 func (r *CreditRateRetrieveCreditRateRequest) payload() any { return r }
 
-type CreditRateSetCreditRateOverrideRequest struct {
-	SubscriptionId  string                    `json:"subscription_id"`
-	ConversionModel CreditRateConversionModel `json:"conversion_model"`
-	PackageSize     *float64                  `json:"package_size,omitempty"`
-	CreditCost      *float64                  `json:"credit_cost"`
-	Note            string                    `json:"note,omitempty"`
-	apiRequest      `json:"-" form:"-"`
+type CreditRateCancelScheduledCreditRateChangeRequest struct {
+	Version    *int64 `json:"version"`
+	apiRequest `json:"-" form:"-"`
 }
 
-func (r *CreditRateSetCreditRateOverrideRequest) payload() any { return r }
-
-type CreditRateRetrieveCreditRateOverrideRequest struct {
-	SubscriptionId string `json:"subscription_id"`
-	apiRequest     `json:"-" form:"-"`
-}
-
-func (r *CreditRateRetrieveCreditRateOverrideRequest) payload() any { return r }
-
-type CreditRateRemoveCreditRateOverrideRequest struct {
-	SubscriptionId string `json:"subscription_id"`
-	Note           string `json:"note,omitempty"`
-	apiRequest     `json:"-" form:"-"`
-}
-
-func (r *CreditRateRemoveCreditRateOverrideRequest) payload() any { return r }
+func (r *CreditRateCancelScheduledCreditRateChangeRequest) payload() any { return r }
 
 type CreditRateListCreditRateVersionsForMeteredFeatureRequest struct {
 	Limit      *int32 `json:"limit,omitempty"`
@@ -123,18 +158,8 @@ type CreditRateRetrieveCreditRateResponse struct {
 	apiResponse
 }
 
-type CreditRateSetCreditRateOverrideResponse struct {
-	CreditRateOverride CreditRateOverride `json:"credit_rate_override,omitempty"`
-	apiResponse
-}
-
-type CreditRateRetrieveCreditRateOverrideResponse struct {
-	CreditRateOverride CreditRateOverride `json:"credit_rate_override,omitempty"`
-	apiResponse
-}
-
-type CreditRateRemoveCreditRateOverrideResponse struct {
-	CreditRateOverride CreditRateOverride `json:"credit_rate_override,omitempty"`
+type CreditRateCancelScheduledCreditRateChangeResponse struct {
+	CreditRate *CreditRate `json:"credit_rate,omitempty"`
 	apiResponse
 }
 

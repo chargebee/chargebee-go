@@ -22,6 +22,7 @@ type Client struct {
 	CouponSet                   *CouponSetService
 	CreditNote                  *CreditNoteService
 	CreditRate                  *CreditRateService
+	CreditRateOverride          *CreditRateOverrideService
 	CreditUnit                  *CreditUnitService
 	Currency                    *CurrencyService
 	Customer                    *CustomerService
@@ -49,8 +50,10 @@ type Client struct {
 	ItemFamily                  *ItemFamilyService
 	ItemPrice                   *ItemPriceService
 	LedgerAccountBalance        *LedgerAccountBalanceService
+	LedgerEntry                 *LedgerEntryService
 	LedgerOperation             *LedgerOperationService
 	Meter                       *MeterService
+	MeterConfiguration          *MeterConfigurationService
 	MeteredFeature              *MeteredFeatureService
 	OfferEvent                  *OfferEventService
 	OfferFulfillment            *OfferFulfillmentService
@@ -123,6 +126,7 @@ func NewClient(config *ClientConfig) *Client {
 		CouponSet:                   &CouponSetService{config},
 		CreditNote:                  &CreditNoteService{config},
 		CreditRate:                  &CreditRateService{config},
+		CreditRateOverride:          &CreditRateOverrideService{config},
 		CreditUnit:                  &CreditUnitService{config},
 		Currency:                    &CurrencyService{config},
 		Customer:                    &CustomerService{config},
@@ -150,8 +154,10 @@ func NewClient(config *ClientConfig) *Client {
 		ItemFamily:                  &ItemFamilyService{config},
 		ItemPrice:                   &ItemPriceService{config},
 		LedgerAccountBalance:        &LedgerAccountBalanceService{config},
+		LedgerEntry:                 &LedgerEntryService{config},
 		LedgerOperation:             &LedgerOperationService{config},
 		Meter:                       &MeterService{config},
+		MeterConfiguration:          &MeterConfigurationService{config},
 		MeteredFeature:              &MeteredFeatureService{config},
 		OfferEvent:                  &OfferEventService{config},
 		OfferFulfillment:            &OfferFulfillmentService{config},

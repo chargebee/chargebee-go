@@ -30,5 +30,29 @@ type LedgerEntry struct {
 	GrantBlockId           string                 `json:"grant_block_id"`
 	CreatedAt              int64                  `json:"created_at"`
 	ModifiedAt             int64                  `json:"modified_at"`
+	SequenceNumber         int64                  `json:"sequence_number"`
 	Object                 string                 `json:"object"`
+}
+
+type LedgerEntryListLedgerEntriesRequest struct {
+	Limit          *int32           `json:"limit,omitempty"`
+	Offset         string           `json:"offset,omitempty"`
+	SubscriptionId *StringFilter    `json:"subscription_id"`
+	UnitId         *StringFilter    `json:"unit_id"`
+	CreatedAt      *TimestampFilter `json:"created_at,omitempty"`
+	Type           *EnumFilter      `json:"type,omitempty"`
+	SortBy         *SortFilter      `json:"sort_by,omitempty"`
+	apiRequest     `json:"-" form:"-"`
+}
+
+func (r *LedgerEntryListLedgerEntriesRequest) payload() any { return r }
+
+type LedgerEntryListLedgerEntriesLedgerEntryResponse struct {
+	LedgerEntry *LedgerEntry `json:"ledger_entry,omitempty"`
+}
+
+type LedgerEntryListLedgerEntriesResponse struct {
+	List       []*LedgerEntryListLedgerEntriesLedgerEntryResponse `json:"list,omitempty"`
+	NextOffset string                                             `json:"next_offset,omitempty"`
+	apiResponse
 }
