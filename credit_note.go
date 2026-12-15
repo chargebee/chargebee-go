@@ -138,6 +138,7 @@ const (
 )
 
 type CreditNote struct {
+	BrandId                   string                           `json:"brand_id"`
 	Id                        string                           `json:"id"`
 	CustomerId                string                           `json:"customer_id"`
 	SubscriptionId            string                           `json:"subscription_id"`
@@ -184,7 +185,6 @@ type CreditNote struct {
 	CreateReasonCode          string                           `json:"create_reason_code"`
 	VatNumberPrefix           string                           `json:"vat_number_prefix"`
 	BusinessEntityId          string                           `json:"business_entity_id"`
-	BrandId                   string                           `json:"brand_id"`
 	ShippingAddress           *CreditNoteShippingAddress       `json:"shipping_address"`
 	BillingAddress            *CreditNoteBillingAddress        `json:"billing_address"`
 	Einvoice                  *CreditNoteEinvoice              `json:"einvoice"`

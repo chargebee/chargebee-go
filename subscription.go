@@ -103,6 +103,7 @@ const (
 )
 
 type Subscription struct {
+	BrandId                           string                          `json:"brand_id"`
 	Id                                string                          `json:"id"`
 	CurrencyCode                      string                          `json:"currency_code"`
 	PlanId                            string                          `json:"plan_id"`
@@ -184,7 +185,6 @@ type Subscription struct {
 	Discounts             []*SubscriptionDiscount      `json:"discounts"`
 	BusinessEntityId      string                       `json:"business_entity_id"`
 	Decommissioned        bool                         `json:"decommissioned"`
-	BrandId               string                       `json:"brand_id"`
 	CustomFields          *CustomFields                `json:"-"`
 	Object                string                       `json:"object"`
 

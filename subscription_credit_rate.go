@@ -15,27 +15,119 @@ const (
 	SubscriptionCreditRateConversionModelPackage SubscriptionCreditRateConversionModel = "package"
 )
 
+type SubscriptionCreditRateChangeOption string
+
+const (
+	SubscriptionCreditRateChangeOptionGrandfathered SubscriptionCreditRateChangeOption = "grandfathered"
+	SubscriptionCreditRateChangeOptionEndOfTerm     SubscriptionCreditRateChangeOption = "end_of_term"
+	SubscriptionCreditRateChangeOptionImmediately   SubscriptionCreditRateChangeOption = "immediately"
+)
+
+type SubscriptionCreditRateVersionStatus string
+
+const (
+	SubscriptionCreditRateVersionStatusScheduled  SubscriptionCreditRateVersionStatus = "scheduled"
+	SubscriptionCreditRateVersionStatusCurrent    SubscriptionCreditRateVersionStatus = "current"
+	SubscriptionCreditRateVersionStatusSuperseded SubscriptionCreditRateVersionStatus = "superseded"
+)
+
+type SubscriptionCreditRateScheduledCreditRateStatus string
+
+const (
+	SubscriptionCreditRateScheduledCreditRateStatusActive   SubscriptionCreditRateScheduledCreditRateStatus = "active"
+	SubscriptionCreditRateScheduledCreditRateStatusArchived SubscriptionCreditRateScheduledCreditRateStatus = "archived"
+)
+
+type SubscriptionCreditRateScheduledCreditRateConversionModel string
+
+const (
+	SubscriptionCreditRateScheduledCreditRateConversionModelUnit    SubscriptionCreditRateScheduledCreditRateConversionModel = "unit"
+	SubscriptionCreditRateScheduledCreditRateConversionModelPackage SubscriptionCreditRateScheduledCreditRateConversionModel = "package"
+)
+
+type SubscriptionCreditRateScheduledCreditRateChangeOption string
+
+const (
+	SubscriptionCreditRateScheduledCreditRateChangeOptionGrandfathered SubscriptionCreditRateScheduledCreditRateChangeOption = "grandfathered"
+	SubscriptionCreditRateScheduledCreditRateChangeOptionEndOfTerm     SubscriptionCreditRateScheduledCreditRateChangeOption = "end_of_term"
+	SubscriptionCreditRateScheduledCreditRateChangeOptionImmediately   SubscriptionCreditRateScheduledCreditRateChangeOption = "immediately"
+)
+
+type SubscriptionCreditRateScheduledOverrideConversionModel string
+
+const (
+	SubscriptionCreditRateScheduledOverrideConversionModelUnit    SubscriptionCreditRateScheduledOverrideConversionModel = "unit"
+	SubscriptionCreditRateScheduledOverrideConversionModelPackage SubscriptionCreditRateScheduledOverrideConversionModel = "package"
+)
+
 type SubscriptionCreditRate struct {
-	Id                string                                `json:"id"`
-	MeteredFeatureId  string                                `json:"metered_feature_id"`
-	CreditUnitId      string                                `json:"credit_unit_id"`
-	Unit              string                                `json:"unit"`
-	Status            SubscriptionCreditRateStatus          `json:"status"`
-	ConversionModel   SubscriptionCreditRateConversionModel `json:"conversion_model"`
-	PackageSize       float64                               `json:"package_size"`
-	CreditCost        float64                               `json:"credit_cost"`
-	EffectiveFrom     int64                                 `json:"effective_from"`
-	Version           int64                                 `json:"version"`
-	ResourceVersion   int64                                 `json:"resource_version"`
-	UpdatedAt         int64                                 `json:"updated_at"`
-	Note              string                                `json:"note"`
-	CreatedBy         string                                `json:"created_by"`
-	CreatedAt         int64                                 `json:"created_at"`
-	UpdatedBy         string                                `json:"updated_by"`
-	SubscriptionId    string                                `json:"subscription_id"`
-	IsOverridden      bool                                  `json:"is_overridden"`
-	CreditRateVersion int64                                 `json:"credit_rate_version"`
-	Object            string                                `json:"object"`
+	Id                  string                                     `json:"id"`
+	MeteredFeatureId    string                                     `json:"metered_feature_id"`
+	CreditUnitId        string                                     `json:"credit_unit_id"`
+	Unit                string                                     `json:"unit"`
+	Status              SubscriptionCreditRateStatus               `json:"status"`
+	ConversionModel     SubscriptionCreditRateConversionModel      `json:"conversion_model"`
+	PackageSize         float64                                    `json:"package_size"`
+	CreditCost          float64                                    `json:"credit_cost"`
+	ChangeOption        SubscriptionCreditRateChangeOption         `json:"change_option"`
+	EffectiveFrom       int64                                      `json:"effective_from"`
+	EffectiveTo         int64                                      `json:"effective_to"`
+	Version             int64                                      `json:"version"`
+	ResourceVersion     int64                                      `json:"resource_version"`
+	UpdatedAt           int64                                      `json:"updated_at"`
+	Note                string                                     `json:"note"`
+	CreatedBy           string                                     `json:"created_by"`
+	CreatedAt           int64                                      `json:"created_at"`
+	UpdatedBy           string                                     `json:"updated_by"`
+	SubscriptionId      string                                     `json:"subscription_id"`
+	IsOverridden        bool                                       `json:"is_overridden"`
+	CreditRateVersion   int64                                      `json:"credit_rate_version"`
+	VersionStatus       SubscriptionCreditRateVersionStatus        `json:"version_status"`
+	ScheduledCreditRate *SubscriptionCreditRateScheduledCreditRate `json:"scheduled_credit_rate"`
+	ScheduledOverride   *SubscriptionCreditRateScheduledOverride   `json:"scheduled_override"`
+	Object              string                                     `json:"object"`
+}
+
+type SubscriptionCreditRateScheduledCreditRate struct {
+	Id               string                                                   `json:"id"`
+	MeteredFeatureId string                                                   `json:"metered_feature_id"`
+	CreditUnitId     string                                                   `json:"credit_unit_id"`
+	Unit             string                                                   `json:"unit"`
+	Status           SubscriptionCreditRateScheduledCreditRateStatus          `json:"status"`
+	ConversionModel  SubscriptionCreditRateScheduledCreditRateConversionModel `json:"conversion_model"`
+	PackageSize      float64                                                  `json:"package_size"`
+	CreditCost       float64                                                  `json:"credit_cost"`
+	ChangeOption     SubscriptionCreditRateScheduledCreditRateChangeOption    `json:"change_option"`
+	EffectiveFrom    int64                                                    `json:"effective_from"`
+	EffectiveTo      int64                                                    `json:"effective_to"`
+	Version          int64                                                    `json:"version"`
+	UpdatedAt        int64                                                    `json:"updated_at"`
+	Note             string                                                   `json:"note"`
+	CreatedBy        string                                                   `json:"created_by"`
+	CreatedAt        int64                                                    `json:"created_at"`
+	UpdatedBy        string                                                   `json:"updated_by"`
+	Object           string                                                   `json:"object"`
+}
+
+type SubscriptionCreditRateScheduledOverride struct {
+	Id                string                                                 `json:"id"`
+	MeteredFeatureId  string                                                 `json:"metered_feature_id"`
+	CreditUnitId      string                                                 `json:"credit_unit_id"`
+	Unit              string                                                 `json:"unit"`
+	ConversionModel   SubscriptionCreditRateScheduledOverrideConversionModel `json:"conversion_model"`
+	PackageSize       float64                                                `json:"package_size"`
+	CreditCost        float64                                                `json:"credit_cost"`
+	EffectiveFrom     int64                                                  `json:"effective_from"`
+	Version           int64                                                  `json:"version"`
+	UpdatedAt         int64                                                  `json:"updated_at"`
+	Note              string                                                 `json:"note"`
+	CreatedBy         string                                                 `json:"created_by"`
+	CreatedAt         int64                                                  `json:"created_at"`
+	UpdatedBy         string                                                 `json:"updated_by"`
+	Deleted           bool                                                   `json:"deleted"`
+	SubscriptionId    string                                                 `json:"subscription_id"`
+	CreditRateVersion int64                                                  `json:"credit_rate_version"`
+	Object            string                                                 `json:"object"`
 }
 
 type SubscriptionCreditRateListSubscriptionCreditRatesForSubscriptionRequest struct {

@@ -40,33 +40,14 @@ func (s *CreditRateService) RetrieveCreditRate(req *CreditRateRetrieveCreditRate
 	return send[*CreditRateRetrieveCreditRateResponse](req, s.config)
 }
 
-func (s *CreditRateService) SetCreditRateOverride(id string, req *CreditRateSetCreditRateOverrideRequest) (*CreditRateSetCreditRateOverrideResponse, error) {
+func (s *CreditRateService) CancelScheduledCreditRateChange(id string, req *CreditRateCancelScheduledCreditRateChangeRequest) (*CreditRateCancelScheduledCreditRateChangeResponse, error) {
 	req.method = "POST"
-	req.path = fmt.Sprintf("/metered_features/%v/set_credit_rate_override", url.PathEscape(id))
+	req.path = fmt.Sprintf("/metered_features/%v/cancel_scheduled_credit_rate_change", url.PathEscape(id))
 	req.isIdempotent = true
 	req.telemetryResource = "creditRate"
-	req.telemetryOperation = "setCreditRateOverride"
+	req.telemetryOperation = "cancelScheduledCreditRateChange"
 
-	return send[*CreditRateSetCreditRateOverrideResponse](req, s.config)
-}
-
-func (s *CreditRateService) RetrieveCreditRateOverride(id string, req *CreditRateRetrieveCreditRateOverrideRequest) (*CreditRateRetrieveCreditRateOverrideResponse, error) {
-	req.method = "GET"
-	req.path = fmt.Sprintf("/metered_features/%v/credit_rate_override", url.PathEscape(id))
-	req.telemetryResource = "creditRate"
-	req.telemetryOperation = "retrieveCreditRateOverride"
-
-	return send[*CreditRateRetrieveCreditRateOverrideResponse](req, s.config)
-}
-
-func (s *CreditRateService) RemoveCreditRateOverride(id string, req *CreditRateRemoveCreditRateOverrideRequest) (*CreditRateRemoveCreditRateOverrideResponse, error) {
-	req.method = "POST"
-	req.path = fmt.Sprintf("/metered_features/%v/remove_credit_rate_override", url.PathEscape(id))
-	req.isIdempotent = true
-	req.telemetryResource = "creditRate"
-	req.telemetryOperation = "removeCreditRateOverride"
-
-	return send[*CreditRateRemoveCreditRateOverrideResponse](req, s.config)
+	return send[*CreditRateCancelScheduledCreditRateChangeResponse](req, s.config)
 }
 
 func (s *CreditRateService) ListCreditRateVersionsForMeteredFeature(id string, req *CreditRateListCreditRateVersionsForMeteredFeatureRequest) (*CreditRateListCreditRateVersionsForMeteredFeatureResponse, error) {

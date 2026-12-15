@@ -261,6 +261,7 @@ const (
 )
 
 type PaymentIntent struct {
+	BrandId               string                              `json:"brand_id"`
 	Id                    string                              `json:"id"`
 	Status                PaymentIntentStatus                 `json:"status"`
 	CurrencyCode          string                              `json:"currency_code"`
@@ -282,7 +283,6 @@ type PaymentIntent struct {
 	PaymentAttempts       []*PaymentIntentPaymentAttempt      `json:"payment_attempts"`
 	PaymentIntentMetadata *PaymentIntentPaymentIntentMetadata `json:"payment_intent_metadata"`
 	BusinessEntityId      string                              `json:"business_entity_id"`
-	BrandId               string                              `json:"brand_id"`
 	Object                string                              `json:"object"`
 }
 

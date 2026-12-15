@@ -59,10 +59,11 @@ const (
 )
 
 type HostedPage struct {
-	Id    string          `json:"id"`
-	Type  HostedPageType  `json:"type"`
-	Url   string          `json:"url"`
-	State HostedPageState `json:"state"`
+	BrandId string          `json:"brand_id"`
+	Id      string          `json:"id"`
+	Type    HostedPageType  `json:"type"`
+	Url     string          `json:"url"`
+	State   HostedPageState `json:"state"`
 	//Deprecated: this field is deprecated
 	FailureReason    HostedPageFailureReason `json:"failure_reason"`
 	PassThruContent  string                  `json:"pass_thru_content"`
@@ -75,7 +76,6 @@ type HostedPage struct {
 	ResourceVersion  int64                   `json:"resource_version"`
 	CheckoutInfo     json.RawMessage         `json:"checkout_info"`
 	BusinessEntityId string                  `json:"business_entity_id"`
-	BrandId          string                  `json:"brand_id"`
 	Object           string                  `json:"object"`
 }
 
@@ -324,6 +324,7 @@ type HostedPageCheckoutOneTimeForItemsRequest struct {
 	CancelUrl                  string                                               `json:"cancel_url,omitempty"`
 	PassThruContent            string                                               `json:"pass_thru_content,omitempty"`
 	AllowOfflinePaymentMethods *bool                                                `json:"allow_offline_payment_methods,omitempty"`
+	CheckoutControls           map[string]interface{}                               `json:"checkout_controls,omitempty"`
 	BillingAddress             *HostedPageCheckoutOneTimeForItemsBillingAddress     `json:"billing_address,omitempty"`
 	ShippingAddress            *HostedPageCheckoutOneTimeForItemsShippingAddress    `json:"shipping_address,omitempty"`
 	apiRequest                 `json:"-" form:"-"`
@@ -467,6 +468,7 @@ type HostedPageCheckoutNewForItemsRequest struct {
 	PassThruContent              string                                                  `json:"pass_thru_content,omitempty"`
 	ShowBillingFrequencySelector *bool                                                   `json:"show_billing_frequency_selector,omitempty"`
 	AllowedBillingFrequencies    []*HostedPageCheckoutNewForItemsAllowedBillingFrequency `json:"allowed_billing_frequencies,omitempty"`
+	CheckoutControls             map[string]interface{}                                  `json:"checkout_controls,omitempty"`
 	AllowOfflinePaymentMethods   *bool                                                   `json:"allow_offline_payment_methods,omitempty"`
 	BillingAddress               *HostedPageCheckoutNewForItemsBillingAddress            `json:"billing_address,omitempty"`
 	ShippingAddress              *HostedPageCheckoutNewForItemsShippingAddress           `json:"shipping_address,omitempty"`
@@ -713,6 +715,7 @@ type HostedPageCheckoutExistingForItemsRequest struct {
 	PassThruContent              string                                                       `json:"pass_thru_content,omitempty"`
 	ShowBillingFrequencySelector *bool                                                        `json:"show_billing_frequency_selector,omitempty"`
 	AllowedBillingFrequencies    []*HostedPageCheckoutExistingForItemsAllowedBillingFrequency `json:"allowed_billing_frequencies,omitempty"`
+	CheckoutControls             map[string]interface{}                                       `json:"checkout_controls,omitempty"`
 	AllowOfflinePaymentMethods   *bool                                                        `json:"allow_offline_payment_methods,omitempty"`
 	ContractTerm                 *HostedPageCheckoutExistingForItemsContractTerm              `json:"contract_term,omitempty"`
 	apiRequest                   `json:"-" form:"-"`

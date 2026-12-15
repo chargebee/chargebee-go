@@ -409,6 +409,16 @@ type WebhookHandler struct {
 
 	OnQuoteDeleted func(QuoteDeletedEvent) error
 
+	OnQuoteSignatureCancelled func(QuoteSignatureCancelledEvent) error
+
+	OnQuoteSignatureCreated func(QuoteSignatureCreatedEvent) error
+
+	OnQuoteSignatureDeclined func(QuoteSignatureDeclinedEvent) error
+
+	OnQuoteSignatureSigned func(QuoteSignatureSignedEvent) error
+
+	OnQuoteSignatureUpdated func(QuoteSignatureUpdatedEvent) error
+
 	OnQuoteUpdated func(QuoteUpdatedEvent) error
 
 	OnRecordPurchaseFailed func(RecordPurchaseFailedEvent) error
@@ -2741,6 +2751,61 @@ func (h *WebhookHandler) ParseAndDispatch(body []byte) error {
 				return err
 			}
 			return h.OnQuoteDeleted(e)
+		} else {
+			return h.handleUnhandledEvent(eventType, body)
+		}
+
+	case chargebee.EventTypeQuoteSignatureCancelled:
+		if h.OnQuoteSignatureCancelled != nil {
+			var e QuoteSignatureCancelledEvent
+			if err := json.Unmarshal(body, &e); err != nil {
+				return err
+			}
+			return h.OnQuoteSignatureCancelled(e)
+		} else {
+			return h.handleUnhandledEvent(eventType, body)
+		}
+
+	case chargebee.EventTypeQuoteSignatureCreated:
+		if h.OnQuoteSignatureCreated != nil {
+			var e QuoteSignatureCreatedEvent
+			if err := json.Unmarshal(body, &e); err != nil {
+				return err
+			}
+			return h.OnQuoteSignatureCreated(e)
+		} else {
+			return h.handleUnhandledEvent(eventType, body)
+		}
+
+	case chargebee.EventTypeQuoteSignatureDeclined:
+		if h.OnQuoteSignatureDeclined != nil {
+			var e QuoteSignatureDeclinedEvent
+			if err := json.Unmarshal(body, &e); err != nil {
+				return err
+			}
+			return h.OnQuoteSignatureDeclined(e)
+		} else {
+			return h.handleUnhandledEvent(eventType, body)
+		}
+
+	case chargebee.EventTypeQuoteSignatureSigned:
+		if h.OnQuoteSignatureSigned != nil {
+			var e QuoteSignatureSignedEvent
+			if err := json.Unmarshal(body, &e); err != nil {
+				return err
+			}
+			return h.OnQuoteSignatureSigned(e)
+		} else {
+			return h.handleUnhandledEvent(eventType, body)
+		}
+
+	case chargebee.EventTypeQuoteSignatureUpdated:
+		if h.OnQuoteSignatureUpdated != nil {
+			var e QuoteSignatureUpdatedEvent
+			if err := json.Unmarshal(body, &e); err != nil {
+				return err
+			}
+			return h.OnQuoteSignatureUpdated(e)
 		} else {
 			return h.handleUnhandledEvent(eventType, body)
 		}

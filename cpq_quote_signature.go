@@ -40,5 +40,8 @@ type CpqQuoteSignature struct {
 	ProviderDocumentId       string                                    `json:"provider_document_id"`
 	CreatedAt                int64                                     `json:"created_at"`
 	ModifiedAt               int64                                     `json:"modified_at"`
+	QuoteId                  string                                    `json:"quote_id"`
+	QuoteVersion             int32                                     `json:"quote_version"`
+	CustomerId               string                                    `json:"customer_id"`
 	Object                   string                                    `json:"object"`
 }
