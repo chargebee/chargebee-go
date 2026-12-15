@@ -16,14 +16,8 @@ func UpdateCreditRate(id string, params *creditrate.UpdateCreditRateRequestParam
 func RetrieveCreditRate(id string) chargebee.Request {
 	return chargebee.Send("GET", fmt.Sprintf("/metered_features/%v/credit_rate", url.PathEscape(id)), nil)
 }
-func SetCreditRateOverride(id string, params *creditrate.SetCreditRateOverrideRequestParams) chargebee.Request {
-	return chargebee.Send("POST", fmt.Sprintf("/metered_features/%v/set_credit_rate_override", url.PathEscape(id)), params).SetIdempotency(true)
-}
-func RetrieveCreditRateOverride(id string, params *creditrate.RetrieveCreditRateOverrideRequestParams) chargebee.Request {
-	return chargebee.Send("GET", fmt.Sprintf("/metered_features/%v/credit_rate_override", url.PathEscape(id)), params)
-}
-func RemoveCreditRateOverride(id string, params *creditrate.RemoveCreditRateOverrideRequestParams) chargebee.Request {
-	return chargebee.Send("POST", fmt.Sprintf("/metered_features/%v/remove_credit_rate_override", url.PathEscape(id)), params).SetIdempotency(true)
+func CancelScheduledCreditRateChange(id string, params *creditrate.CancelScheduledCreditRateChangeRequestParams) chargebee.Request {
+	return chargebee.Send("POST", fmt.Sprintf("/metered_features/%v/cancel_scheduled_credit_rate_change", url.PathEscape(id)), params).SetIdempotency(true)
 }
 func ListCreditRateVersionsForMeteredFeature(id string, params *creditrate.ListCreditRateVersionsForMeteredFeatureRequestParams) chargebee.ListRequest {
 	return chargebee.SendList("GET", fmt.Sprintf("/metered_features/%v/credit_rate_versions", url.PathEscape(id)), params)

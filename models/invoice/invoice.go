@@ -13,6 +13,7 @@ import (
 )
 
 type Invoice struct {
+	BrandId                   string                    `json:"brand_id"`
 	Id                        string                    `json:"id"`
 	CustomerId                string                    `json:"customer_id"`
 	PaymentOwner              string                    `json:"payment_owner"`
@@ -84,7 +85,6 @@ type Invoice struct {
 	VatNumberPrefix           string                    `json:"vat_number_prefix"`
 	Channel                   enum.Channel              `json:"channel"`
 	BusinessEntityId          string                    `json:"business_entity_id"`
-	BrandId                   string                    `json:"brand_id"`
 	SiteDetailsAtCreation     *SiteDetailsAtCreation    `json:"site_details_at_creation"`
 	CustomField               map[string]interface{}    `json:"custom_field"`
 	Object                    string                    `json:"object"`

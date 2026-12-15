@@ -2,6 +2,7 @@ package ledgerentry
 
 import (
 	"github.com/chargebee/chargebee-go/v3/enum"
+	"github.com/chargebee/chargebee-go/v3/filter"
 	ledgerEntryEnum "github.com/chargebee/chargebee-go/v3/models/ledgerentry/enum"
 )
 
@@ -21,5 +22,15 @@ type LedgerEntry struct {
 	GrantBlockId           string                      `json:"grant_block_id"`
 	CreatedAt              int64                       `json:"created_at"`
 	ModifiedAt             int64                       `json:"modified_at"`
+	SequenceNumber         int64                       `json:"sequence_number"`
 	Object                 string                      `json:"object"`
+}
+type ListLedgerEntriesRequestParams struct {
+	Limit          *int32                  `json:"limit,omitempty"`
+	Offset         string                  `json:"offset,omitempty"`
+	SubscriptionId *filter.StringFilter    `json:"subscription_id"`
+	UnitId         *filter.StringFilter    `json:"unit_id"`
+	CreatedAt      *filter.TimestampFilter `json:"created_at,omitempty"`
+	Type           *filter.EnumFilter      `json:"type,omitempty"`
+	SortBy         *filter.SortFilter      `json:"sort_by,omitempty"`
 }

@@ -9,10 +9,11 @@ import (
 )
 
 type HostedPage struct {
-	Id    string               `json:"id"`
-	Type  hostedPageEnum.Type  `json:"type"`
-	Url   string               `json:"url"`
-	State hostedPageEnum.State `json:"state"`
+	BrandId string               `json:"brand_id"`
+	Id      string               `json:"id"`
+	Type    hostedPageEnum.Type  `json:"type"`
+	Url     string               `json:"url"`
+	State   hostedPageEnum.State `json:"state"`
 	//Deprecated: this field is deprecated
 	FailureReason    hostedPageEnum.FailureReason `json:"failure_reason"`
 	PassThruContent  string                       `json:"pass_thru_content"`
@@ -25,7 +26,6 @@ type HostedPage struct {
 	ResourceVersion  int64                        `json:"resource_version"`
 	CheckoutInfo     json.RawMessage              `json:"checkout_info"`
 	BusinessEntityId string                       `json:"business_entity_id"`
-	BrandId          string                       `json:"brand_id"`
 	Object           string                       `json:"object"`
 }
 type CheckoutNewRequestParams struct {
@@ -252,6 +252,7 @@ type CheckoutOneTimeForItemsRequestParams struct {
 	CancelUrl                  string                                           `json:"cancel_url,omitempty"`
 	PassThruContent            string                                           `json:"pass_thru_content,omitempty"`
 	AllowOfflinePaymentMethods *bool                                            `json:"allow_offline_payment_methods,omitempty"`
+	CheckoutControls           map[string]interface{}                           `json:"checkout_controls,omitempty"`
 	BillingAddress             *CheckoutOneTimeForItemsBillingAddressParams     `json:"billing_address,omitempty"`
 	ShippingAddress            *CheckoutOneTimeForItemsShippingAddressParams    `json:"shipping_address,omitempty"`
 }
@@ -381,6 +382,7 @@ type CheckoutNewForItemsRequestParams struct {
 	PassThruContent              string                                              `json:"pass_thru_content,omitempty"`
 	ShowBillingFrequencySelector *bool                                               `json:"show_billing_frequency_selector,omitempty"`
 	AllowedBillingFrequencies    []*CheckoutNewForItemsAllowedBillingFrequencyParams `json:"allowed_billing_frequencies,omitempty"`
+	CheckoutControls             map[string]interface{}                              `json:"checkout_controls,omitempty"`
 	AllowOfflinePaymentMethods   *bool                                               `json:"allow_offline_payment_methods,omitempty"`
 	BillingAddress               *CheckoutNewForItemsBillingAddressParams            `json:"billing_address,omitempty"`
 	ShippingAddress              *CheckoutNewForItemsShippingAddressParams           `json:"shipping_address,omitempty"`
@@ -602,6 +604,7 @@ type CheckoutExistingForItemsRequestParams struct {
 	PassThruContent              string                                                   `json:"pass_thru_content,omitempty"`
 	ShowBillingFrequencySelector *bool                                                    `json:"show_billing_frequency_selector,omitempty"`
 	AllowedBillingFrequencies    []*CheckoutExistingForItemsAllowedBillingFrequencyParams `json:"allowed_billing_frequencies,omitempty"`
+	CheckoutControls             map[string]interface{}                                   `json:"checkout_controls,omitempty"`
 	AllowOfflinePaymentMethods   *bool                                                    `json:"allow_offline_payment_methods,omitempty"`
 	ContractTerm                 *CheckoutExistingForItemsContractTermParams              `json:"contract_term,omitempty"`
 }

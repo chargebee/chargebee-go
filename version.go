@@ -1,3 +1,3 @@
 package chargebee
 
-const Version string = "3.57.0"
+const Version string = "3.58.0"
