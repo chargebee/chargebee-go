@@ -18,6 +18,10 @@ type ClientConfig struct {
 	HTTPClient       *http.Client
 	RequestHeaders   *http.Header
 	TelemetryAdapter telemetry.TelemetryAdapter
+	// UserAgentSuffix is appended to the User-Agent header of every request,
+	// after "; ". Libraries built on the SDK use it to identify themselves,
+	// such as "Cashier-Go v0.1.0".
+	UserAgentSuffix string
 }
 
 type RetryConfig struct {
