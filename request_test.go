@@ -165,3 +165,15 @@ func TestNewRequest(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, "http://test_site.mock.com/api/v2/customers", req.URL.String())
 }
+
+func TestUserAgent(t *testing.T) {
+	cfg := NewClientConfig("test_site", "test_api_key")
+	req, err := newRequest(cfg, "GET", "/customers", nil, nil, "", false)
+	assert.NoError(t, err)
+	assert.Equal(t, "Chargebee-Go-Client v"+Version, req.Header.Get("User-Agent"))
+
+	cfg.UserAgentSuffix = "Cashier-Go v0.1.0"
+	req, err = newRequest(cfg, "GET", "/customers", nil, nil, "", false)
+	assert.NoError(t, err)
+	assert.Equal(t, []string{"Chargebee-Go-Client v" + Version + "; Cashier-Go v0.1.0"}, req.Header.Values("User-Agent"))
+}

@@ -208,7 +208,7 @@ func newRequest(cfg *ClientConfig, method string, path string, body io.Reader, h
 func addHeaders(httpReq *http.Request, cc *ClientConfig, isJsonRequest bool) {
 	httpReq.Header.Add("Accept-Charset", Charset)
 	httpReq.Header.Add("Accept", "application/json")
-	httpReq.Header.Add("User-Agent", "Chargebee-Go-Client v"+Version)
+	httpReq.Header.Add("User-Agent", userAgent(cc))
 	httpReq.Header.Add("Authorization", "Basic "+basicAuth(string(cc.ApiKey)))
 	httpReq.Header.Add("Lang-Version", runtime.Version())
 	httpReq.Header.Add("OS-Version", runtime.GOOS+" "+runtime.GOARCH)
@@ -217,6 +217,14 @@ func addHeaders(httpReq *http.Request, cc *ClientConfig, isJsonRequest bool) {
 	} else {
 		httpReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	}
+}
+
+func userAgent(cc *ClientConfig) string {
+	userAgent := "Chargebee-Go-Client v" + Version
+	if cc.UserAgentSuffix != "" {
+		userAgent += "; " + cc.UserAgentSuffix
+	}
+	return userAgent
 }
 
 func addCustomHeaders(httpReq *http.Request, headers *http.Header) {

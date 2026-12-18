@@ -469,6 +469,17 @@ func main() {
 }
 ```
 
+### Identifying your library
+
+A library built on the SDK can add its name and version to the `User-Agent` header of every request, with `UserAgentSuffix`.
+The header then reads `Chargebee-Go-Client v4.15.0; Cashier-Go v0.1.0`:
+
+```go
+config := chargebee.NewClientConfig(os.Getenv("CHARGEBEE_SITE"), os.Getenv("CHARGEBEE_API_KEY"))
+config.UserAgentSuffix = "Cashier-Go v0.1.0"
+client := chargebee.NewClient(config)
+```
+
 ## Contribution
 ***
 You may contribute patches to any of the **Active** versions of this library. To do so, raise a PR against the [respective branch](#library-versions).
