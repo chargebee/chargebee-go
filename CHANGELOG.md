@@ -2,7 +2,7 @@
 * * *
 
 ### New Enhancement:
-* Added `ClientConfig.UserAgentSuffix`, which is appended to the `User-Agent` header of every request, after `; `. Libraries built on the SDK can use it to identify themselves, as with `userAgentSuffix` in the PHP SDK. When it's empty, the header doesn't change.
+* Added `ClientConfig.UserAgentSuffix`, which is appended to the `User-Agent` header of every request, after `; `. Libraries built on the SDK can use it to identify themselves. When it's empty, the header doesn't change.
 
 ### v4.14.0 (2026-12-15)
 * * *
