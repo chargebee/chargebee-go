@@ -536,7 +536,7 @@ type UpdateSubscriptionForItemsSubscriptionItemParams struct {
 }
 type UpdateSubscriptionForItemsDiscountParams struct {
 	ApplyOn       enum.ApplyOn       `json:"apply_on,omitempty"`
-	DurationType  enum.DurationType  `json:"duration_type"`
+	DurationType  enum.DurationType  `json:"duration_type,omitempty"`
 	Percentage    *float64           `json:"percentage,omitempty"`
 	Amount        *int64             `json:"amount,omitempty"`
 	Period        *int32             `json:"period,omitempty"`
